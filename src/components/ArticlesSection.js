@@ -17,7 +17,8 @@ export function getArticleSlugFromLocation(loc = typeof window !== 'undefined' ?
 }
 
 /**
- * Renders Articles & Notes ("نوشته‌ها") as a horizontal slider of flat folded-corner paper sheets.
+ * Renders Articles & Notes ("نوشته‌ها") on a single unified background with
+ * vertical folded-corner paper sheets and side-mounted slider arrows.
  */
 export function renderArticlesSection(articles = [], { activeCategory = 'همه' } = {}) {
   const categories = ['همه', ...Array.from(new Set(articles.map((a) => a.category).filter(Boolean)))];
@@ -28,7 +29,7 @@ export function renderArticlesSection(articles = [], { activeCategory = 'همه'
 
   const pillsHtml =
     categories.length > 1
-      ? `<div class="filter-pills-row" id="article-category-filters" role="group" aria-label="فیلتر دسته‌بندی نوشته‌ها">
+      ? `<div class="filter-pills-row articles-inline-filters" id="article-category-filters" role="group" aria-label="فیلتر دسته‌بندی نوشته‌ها">
           ${categories
             .map(
               (cat) => `
@@ -71,7 +72,7 @@ export function renderArticlesSection(articles = [], { activeCategory = 'همه'
 
                   <div class="article-sheet-footer">
                     <span class="article-sheet-author">${escapeHtml(art.author)} · ${toPersianDigits(readMins)} دقیقه</span>
-                    <span class="article-sheet-cta">مطالعه ←</span>
+                    <span class="article-sheet-cta">←</span>
                   </div>
                 </button>
               </article>
@@ -83,23 +84,17 @@ export function renderArticlesSection(articles = [], { activeCategory = 'همه'
   return `
     <section id="articles" class="articles-slider-section" aria-labelledby="articles-heading">
       <div class="container">
-        <div class="slider-section-head">
-          <div>
-            <span class="section-kicker">تحریریه و نقد</span>
-            <h2 id="articles-heading" class="section-title">نوشته‌ها و یادداشت‌ها</h2>
-          </div>
-
-          <div class="articles-head-controls">
-            ${pillsHtml}
-            <div class="slider-controls" aria-label="کنترل اسلایدر نوشته‌ها">
-              <button type="button" class="slider-nav-btn" data-slider-prev="articles-grid" aria-label="یادداشت قبلی">→</button>
-              <button type="button" class="slider-nav-btn" data-slider-next="articles-grid" aria-label="یادداشت بعدی">←</button>
-            </div>
-          </div>
+        <div class="articles-section-head">
+          <h2 id="articles-heading" class="section-title">نوشته‌ها و یادداشت‌ها</h2>
+          ${pillsHtml}
         </div>
 
-        <div class="articles-slider-track${filtered.length === 1 ? ' is-single-item' : ''}" id="articles-grid" role="region" aria-label="فهرست افقی نوشته‌ها">
-          ${cardsHtml}
+        <div class="slider-stage">
+          <button type="button" class="slider-edge-btn is-right" data-slider-prev="articles-grid" aria-label="یادداشت قبلی">›</button>
+          <div class="articles-slider-track${filtered.length === 1 ? ' is-single-item' : ''}" id="articles-grid" role="region" aria-label="فهرست افقی نوشته‌ها">
+            ${cardsHtml}
+          </div>
+          <button type="button" class="slider-edge-btn is-left" data-slider-next="articles-grid" aria-label="یادداشت بعدی">‹</button>
         </div>
       </div>
     </section>
@@ -251,7 +246,7 @@ export function initArticlesInteractions(root, articles = []) {
                     <p class="article-sheet-excerpt">${escapeHtml(art.excerpt)}</p>
                     <div class="article-sheet-footer">
                       <span class="article-sheet-author">${escapeHtml(art.author)} · ${toPersianDigits(readMins)} دقیقه</span>
-                      <span class="article-sheet-cta">مطالعه ←</span>
+                      <span class="article-sheet-cta">←</span>
                     </div>
                   </button>
                 </article>

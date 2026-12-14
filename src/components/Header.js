@@ -180,8 +180,16 @@ export function initScrollSpy(root) {
   const updateFromScroll = () => {
     rafId = 0;
     const header = root.querySelector('.site-header');
+    const landing = root.querySelector('.landing-hero');
     const offset = (header ? header.offsetHeight : 76) + 48;
     const scrollY = window.scrollY || window.pageYOffset || 0;
+
+    if (header && landing) {
+      const revealAt = Math.max(120, landing.offsetHeight - 96);
+      header.classList.toggle('is-hidden-on-landing', scrollY < revealAt);
+    } else if (header) {
+      header.classList.remove('is-hidden-on-landing');
+    }
 
     // Near top of page -> home
     if (scrollY < 40) {

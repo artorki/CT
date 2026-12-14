@@ -183,7 +183,6 @@ function renderMainContent() {
           ${renderLandingSection()}
           ${renderProgramsSliderSection({ upcomingEvent, pastEvents, socials })}
           ${renderArticlesSection(articles)}
-          ${renderSocialSection(socials)}
         `;
       })()}
     </main>
@@ -543,6 +542,18 @@ function renderFullApp(appRoot) {
       } else {
         refreshLiveSeats(appRoot);
       }
+    });
+  });
+
+  // Smooth Back-to-Top button in unified footer
+  appRoot.querySelectorAll('[data-scroll-top]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (getSelectedProgramId()) {
+        window.location.hash = '#home';
+        renderFullApp(appRoot);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
 

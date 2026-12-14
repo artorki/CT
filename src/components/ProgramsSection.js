@@ -56,7 +56,8 @@ function renderFilmFramePoster(ev, isUpcoming) {
 }
 
 /**
- * Renders the horizontal Filmstrip (Negative Strip) slider of all programs on the home page.
+ * Renders the unified single-surface horizontal Filmstrip slider of all programs.
+ * Left/Right navigation arrows flank the slider edges cleanly.
  */
 export function renderProgramsSliderSection({
   upcomingEvent = null,
@@ -68,30 +69,29 @@ export function renderProgramsSliderSection({
   if (programs.length === 0) {
     return `
       <section id="programs" class="programs-strip-section" aria-labelledby="programs-heading">
-        <div class="container">
-          <div class="slider-section-head">
-            <div>
-              <span class="section-kicker">تقویم اکران‌ها</span>
-              <h2 id="programs-heading" class="section-title">برنامه‌ها</h2>
+        <div class="filmstrip-band">
+          <div class="filmstrip-sprockets" aria-hidden="true"></div>
+          <div class="container filmstrip-inner">
+            <h2 id="programs-heading" class="section-title filmstrip-heading">برنامه‌ها</h2>
+            <div class="empty-state-flat">
+              <p>در حال حاضر برنامه‌ای ثبت نشده است. به‌محض نهایی شدن نشست بعدی، اطلاع‌رسانی در همین بخش انجام می‌شود.</p>
+              ${
+                socials.length > 0
+                  ? `<div class="empty-state-actions">
+                      ${socials
+                        .map(
+                          (s) =>
+                            `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${escapeHtml(
+                              s.platform || s.name
+                            )}</a>`
+                        )
+                        .join('')}
+                    </div>`
+                  : ''
+              }
             </div>
           </div>
-          <div class="empty-state-flat">
-            <p>در حال حاضر برنامه‌ای ثبت نشده است. به‌محض نهایی شدن نشست بعدی، اطلاع‌رسانی در همین بخش انجام می‌شود.</p>
-            ${
-              socials.length > 0
-                ? `<div class="empty-state-actions">
-                    ${socials
-                      .map(
-                        (s) =>
-                          `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${escapeHtml(
-                            s.platform || s.name
-                          )}</a>`
-                      )
-                      .join('')}
-                  </div>`
-                : ''
-            }
-          </div>
+          <div class="filmstrip-sprockets" aria-hidden="true"></div>
         </div>
       </section>
     `;
@@ -136,24 +136,17 @@ export function renderProgramsSliderSection({
 
   return `
     <section id="programs" class="programs-strip-section" aria-labelledby="programs-heading">
-      <div class="container">
-        <div class="slider-section-head">
-          <div>
-            <span class="section-kicker">نوار برنامه‌ها</span>
-            <h2 id="programs-heading" class="section-title">برنامه‌ها</h2>
-          </div>
-          <div class="slider-controls" aria-label="کنترل اسلایدر برنامه‌ها">
-            <button type="button" class="slider-nav-btn" data-slider-prev="programs-track" aria-label="برنامه قبلی">→</button>
-            <button type="button" class="slider-nav-btn" data-slider-next="programs-track" aria-label="برنامه بعدی">←</button>
-          </div>
-        </div>
-      </div>
-
       <div class="filmstrip-band">
         <div class="filmstrip-sprockets" aria-hidden="true"></div>
-        <div class="container filmstrip-track-wrap">
-          <div id="programs-track" class="filmstrip-track" role="region" aria-label="فهرست افقی برنامه‌های سینماتربیت">
-            ${slidesHtml}
+        <div class="container filmstrip-inner">
+          <h2 id="programs-heading" class="section-title filmstrip-heading">برنامه‌ها</h2>
+
+          <div class="slider-stage">
+            <button type="button" class="slider-edge-btn is-right" data-slider-prev="programs-track" aria-label="برنامه قبلی">›</button>
+            <div id="programs-track" class="filmstrip-track" role="region" aria-label="فهرست افقی برنامه‌های سینماتربیت">
+              ${slidesHtml}
+            </div>
+            <button type="button" class="slider-edge-btn is-left" data-slider-next="programs-track" aria-label="برنامه بعدی">‹</button>
           </div>
         </div>
         <div class="filmstrip-sprockets" aria-hidden="true"></div>
@@ -490,5 +483,4 @@ export function initProgramDetailInteractions(root, event) {
   });
 }
 
-// Re-export legacy helper name for backward compatibility
 export { renderProgramsSliderSection as renderProgramsSection };
