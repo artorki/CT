@@ -76,7 +76,7 @@ test('mockData.json includes all required domain sections with valid structure',
 });
 
 test('Header and Footer render semantic landmarks, brand title, and social links', () => {
-  const headerHtml = renderHeader({ activeRoute: 'upcoming' });
+  const headerHtml = renderHeader({ activeRoute: 'programs' });
   assert.ok(headerHtml.includes('role="banner"'));
   assert.ok(headerHtml.includes('سینماتربیت'));
   assert.ok(headerHtml.includes('id="mobile-nav-drawer"'));

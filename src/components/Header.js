@@ -10,7 +10,7 @@ import { escapeHtml } from '../utils/format.js';
  * @param {string} [options.logoSrc='./assets/logo.jpg']
  * @returns {string}
  */
-export function renderHeader({ activeRoute = 'home', logoSrc = './assets/logo.jpg' } = {}) {
+export function renderHeader({ activeRoute = 'programs', logoSrc = './assets/logo.jpg' } = {}) {
   const regularLinks = CONFIG.NAV_ITEMS.filter((item) => !item.isCta);
   const ctaItem = CONFIG.NAV_ITEMS.find((item) => item.isCta);
 
@@ -50,7 +50,7 @@ export function renderHeader({ activeRoute = 'home', logoSrc = './assets/logo.jp
   return `
     <header class="site-header" role="banner">
       <div class="container header-inner">
-        <a href="#home" class="brand-link" data-nav-id="home" aria-label="${escapeHtml(CONFIG.EVENT_TITLE)} — صفحه اصلی">
+        <a href="#programs" class="brand-link" data-nav-id="programs" aria-label="${escapeHtml(CONFIG.EVENT_TITLE)} — صفحه اصلی">
           <span class="brand-logo-wrap">
             <img
               src="${escapeHtml(logoSrc)}"
@@ -174,7 +174,7 @@ export function setActiveNavRoute(root, routeId) {
 export function initScrollSpy(root) {
   if (typeof window === 'undefined' || !root) return () => {};
 
-  const trackedIds = ['socials', 'articles', 'archive', 'booking', 'upcoming', 'home'];
+  const trackedIds = ['socials', 'articles', 'booking', 'programs'];
   let rafId = 0;
 
   const updateFromScroll = () => {
@@ -185,7 +185,7 @@ export function initScrollSpy(root) {
 
     // Near top of page -> home
     if (scrollY < 40) {
-      setActiveNavRoute(root, 'home');
+      setActiveNavRoute(root, 'programs');
       return;
     }
 
@@ -194,7 +194,7 @@ export function initScrollSpy(root) {
     if (window.innerHeight + scrollY >= docHeight - 40) {
       for (const id of trackedIds) {
         if (root.querySelector(`#${id}`)) {
-          setActiveNavRoute(root, id === 'booking' ? 'upcoming' : id);
+          setActiveNavRoute(root, id === 'booking' ? 'programs' : id);
           return;
         }
       }
@@ -207,12 +207,12 @@ export function initScrollSpy(root) {
       if (rect.top <= offset) {
         // Booking is a subsection of upcoming; keep upcoming active in desktop nav
         // while still allowing drawer booking link when inside #booking
-        setActiveNavRoute(root, id === 'booking' ? 'upcoming' : id);
+        setActiveNavRoute(root, id === 'booking' ? 'programs' : id);
         return;
       }
     }
 
-    setActiveNavRoute(root, 'home');
+    setActiveNavRoute(root, 'programs');
   };
 
   const onScroll = () => {

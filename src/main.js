@@ -11,10 +11,10 @@ import { CONFIG, validateConfig, getEffectiveMaxSeats } from './config.js';
 import { getAllData, getCachedSiteData, getSeatsStatus, reserveSeat } from './services/api.js';
 import { renderHeader, initHeaderInteractions, initScrollSpy } from './components/Header.js';
 import { renderFooter } from './components/Footer.js';
-import { renderUpcomingHero, startCountdownTimer } from './components/UpcomingHero.js';
+import { startCountdownTimer } from './components/UpcomingHero.js';
 import { renderBookingSection } from './components/BookingSection.js';
 import { renderTicketModal, initTicketModal } from './components/TicketModal.js';
-import { renderPastEventsSection, initPastEventsInteractions } from './components/PastEventsSection.js';
+import { renderProgramsSection, initProgramsInteractions } from './components/ProgramsSection.js';
 import { renderArticlesSection, initArticlesInteractions } from './components/ArticlesSection.js';
 import { renderSocialSection } from './components/SocialSection.js';
 import { renderPageSkeleton } from './components/SkeletonLoader.js';
@@ -132,8 +132,9 @@ function renderMainContent() {
       }
 
       <div id="home">
-        ${renderUpcomingHero({
-          event: upcomingEvent,
+        ${renderProgramsSection({
+          upcomingEvent,
+          pastEvents,
           socials,
           remainingSeats,
           totalSeats,
@@ -155,8 +156,6 @@ function renderMainContent() {
           })}</div>`,
         })}
       </div>
-
-      ${renderPastEventsSection(pastEvents)}
       ${renderArticlesSection(articles)}
       ${renderSocialSection(socials)}
     </main>
@@ -484,7 +483,7 @@ function renderFullApp(appRoot) {
 
   appRoot.innerHTML = `
     <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
-    ${renderHeader({ activeRoute: 'home', logoSrc: './assets/logo.jpg' })}
+    ${renderHeader({ activeRoute: 'programs', logoSrc: './assets/logo.jpg' })}
     ${renderMainContent()}
     ${renderFooter({ socialLinks: socials, logoSrc: './assets/logo.jpg' })}
     ${renderTicketModal()}
@@ -526,7 +525,7 @@ function renderFullApp(appRoot) {
     bindBookingEvents(appRoot);
     observeBookingEntrance(appRoot);
     updateHeroCapacityBadge(appRoot);
-    initPastEventsInteractions(appRoot, state.siteData.pastEvents || []);
+    initProgramsInteractions(appRoot, { upcomingEvent: state.siteData.upcomingEvent, pastEvents: state.siteData.pastEvents || [] });
     initArticlesInteractions(appRoot, state.siteData.articles || []);
     stopScrollSpy = initScrollSpy(appRoot);
   }

@@ -39,10 +39,8 @@ export const CONFIG = Object.freeze({
 
   /** Primary navigation structure */
   NAV_ITEMS: Object.freeze([
-    { id: 'home', label: 'خانه', href: '#home' },
-    { id: 'upcoming', label: 'برنامه پیش‌رو', href: '#upcoming' },
+    { id: 'programs', label: 'برنامه‌ها', href: '#programs' },
     { id: 'booking', label: 'رزرو صندلی', href: '#booking', isCta: true },
-    { id: 'archive', label: 'برنامه‌های گذشته', href: '#archive' },
     { id: 'articles', label: 'نوشته‌ها', href: '#articles' },
     { id: 'socials', label: 'فضای مجازی', href: '#socials' },
   ]),

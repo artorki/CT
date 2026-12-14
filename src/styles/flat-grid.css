@@ -40,6 +40,7 @@ section,
 
 /* Sticky header scroll-margin offset for all navigable anchors */
 #home,
+#programs,
 #upcoming,
 #booking,
 #archive,
@@ -50,6 +51,8 @@ section,
 
 /* Prevent CSS Grid or Flex children from causing horizontal page scroll */
 .hero-grid > *,
+.program-past-grid > *,
+.programs-list > *,
 .booking-unified-form > *,
 .booking-grid > *,
 .event-info-block > *,
@@ -1018,4 +1021,215 @@ section,
   .booking-seat-toolbar .btn {
     width: 100%;
   }
+}
+
+
+/* ==========================================================================
+   9. UNIFIED "برنامه‌ها" CHRONOLOGICAL LIST (UPCOMING IN COLOR vs PAST IN B&W)
+   ========================================================================== */
+
+.programs-section {
+  background-color: var(--color-bg-page);
+  background-image: none;
+  border-bottom: 1.5px solid var(--color-border);
+  padding-block: var(--space-8) var(--space-12);
+}
+
+@media (min-width: 960px) {
+  .programs-section {
+    padding-block: var(--space-10) var(--space-16);
+  }
+}
+
+.programs-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.programs-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 820px) {
+  .programs-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.programs-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.programs-search-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.programs-search-sort .search-input-wrap {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+.programs-no-upcoming-note {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+  border-inline-start: 3px solid var(--color-border-strong);
+  background-color: var(--color-bg-surface-alt);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.programs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.program-item {
+  width: 100%;
+  min-width: 0;
+}
+
+.program-item[hidden] {
+  display: none !important;
+}
+
+.program-poster-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* Past programs: distinct grayscale / B&W poster + muted tonal hierarchy */
+.program-item.is-past {
+  padding-top: var(--space-8);
+  border-top: 1.5px solid var(--color-border);
+  color: #4f5756;
+}
+
+.program-past-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .program-past-grid {
+    grid-template-columns: minmax(180px, 230px) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.poster-figure-past {
+  background-color: #e4e4e2;
+  max-width: 240px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .poster-figure-past {
+    margin-inline: 0;
+  }
+}
+
+.program-poster-img.is-grayscale,
+.past-detail-poster-img.is-grayscale {
+  filter: grayscale(100%) contrast(1.06);
+  opacity: 0.92;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.program-item.is-past:hover .program-poster-img.is-grayscale {
+  opacity: 1;
+}
+
+.poster-neutral-placeholder.is-past-placeholder {
+  background-color: #e5e5e2;
+  color: #6b7170;
+}
+
+.poster-neutral-placeholder.is-past-placeholder .poster-placeholder-title {
+  color: #484f4e;
+}
+
+.poster-session-badge.is-past-badge {
+  background-color: #4b5251;
+  color: #f3f3f1;
+  border-color: #6a7271;
+}
+
+.program-past-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.program-past-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.program-past-date {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: #636b6a;
+}
+
+.program-past-gallery-count {
+  font-size: var(--text-xs);
+  color: #636b6a;
+}
+
+.program-past-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #3a4241;
+}
+
+.program-past-topic {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: #545d5c;
+}
+
+.program-past-summary {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: #5d6665;
+  max-width: 64ch;
+}
+
+.event-info-block--past {
+  border-color: #d6d6d2;
+  padding-block: var(--space-4);
+}
+
+.event-info-block--past .event-info-value strong {
+  color: #3f4746;
+}
+
+.program-past-actions {
+  margin-top: var(--space-1);
 }

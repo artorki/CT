@@ -165,3 +165,52 @@ test('SocialSection renders clean minimal link list', () => {
   assert.match(html, /اینستاگرام/);
   assert.match(html, /@CinemaTarbiyat/);
 });
+
+import { buildUnifiedProgramsList, renderProgramsSection } from '../src/components/ProgramsSection.js';
+
+test('ProgramsSection unifies upcoming and past events chronologically with grayscale past styling', () => {
+  const upcoming = {
+    id: 'session-15',
+    sessionNumber: 15,
+    isoDate: '2026-12-23T18:00:00+03:30',
+    filmTitle: 'بچه‌های آسمان',
+    topic: 'مسئولیت‌پذیری و همدلی',
+    guestName: 'دکتر سارا رضایی',
+    shamsiDate: 'چهارشنبه ۲ دی ۱۴۰۵',
+    time: '۱۸:۰۰',
+    venue: 'شیراز، پردیس سینمایی امین تارخ',
+    posterUrl: 'https://example.com/p15.jpg',
+  };
+  const past = [
+    {
+      id: 'session-14',
+      sessionNumber: 14,
+      isoDate: '2026-12-16T18:00:00+03:30',
+      filmTitle: 'خورشید',
+      topic: 'عدالت آموزشی',
+      guestName: 'حمید کثیری',
+      shamsiDate: '۲۵ آذر ۱۴۰۵',
+      posterUrl: 'https://example.com/p14.jpg',
+    },
+  ];
+
+  const list = buildUnifiedProgramsList(upcoming, past, { sort: 'newest' });
+  assert.equal(list.length, 2);
+  assert.equal(list[0].id, 'session-15');
+  assert.equal(list[0]._isUpcoming, true);
+  assert.equal(list[1].id, 'session-14');
+  assert.equal(list[1]._isUpcoming, false);
+
+  const html = renderProgramsSection({
+    upcomingEvent: upcoming,
+    pastEvents: past,
+    remainingSeats: 40,
+    totalSeats: 48,
+    bookingSlotHtml: '<div id="booking-root"></div>',
+  });
+  assert.match(html, /id="programs"/);
+  assert.match(html, /class="program-item is-upcoming"/);
+  assert.match(html, /class="program-item is-past"/);
+  assert.match(html, /program-poster-img is-grayscale/);
+  assert.match(html, /برگزارشده/);
+});
