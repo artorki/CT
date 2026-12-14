@@ -50,7 +50,7 @@ export function renderHeader({ activeRoute = 'programs', logoSrc = './assets/log
   return `
     <header class="site-header" role="banner">
       <div class="container header-inner">
-        <a href="#programs" class="brand-link" data-nav-id="programs" aria-label="${escapeHtml(CONFIG.EVENT_TITLE)} — صفحه اصلی">
+        <a href="#home" class="brand-link" data-nav-id="programs" aria-label="${escapeHtml(CONFIG.EVENT_TITLE)} — صفحه اصلی">
           <span class="brand-logo-wrap">
             <img
               src="${escapeHtml(logoSrc)}"
@@ -174,7 +174,7 @@ export function setActiveNavRoute(root, routeId) {
 export function initScrollSpy(root) {
   if (typeof window === 'undefined' || !root) return () => {};
 
-  const trackedIds = ['socials', 'articles', 'booking', 'programs'];
+  const trackedIds = ['socials', 'articles', 'programs', 'home'];
   let rafId = 0;
 
   const updateFromScroll = () => {
@@ -194,7 +194,7 @@ export function initScrollSpy(root) {
     if (window.innerHeight + scrollY >= docHeight - 40) {
       for (const id of trackedIds) {
         if (root.querySelector(`#${id}`)) {
-          setActiveNavRoute(root, id === 'booking' ? 'programs' : id);
+          setActiveNavRoute(root, (id === 'booking' || id === 'home') ? 'programs' : id);
           return;
         }
       }
@@ -207,7 +207,7 @@ export function initScrollSpy(root) {
       if (rect.top <= offset) {
         // Booking is a subsection of upcoming; keep upcoming active in desktop nav
         // while still allowing drawer booking link when inside #booking
-        setActiveNavRoute(root, id === 'booking' ? 'programs' : id);
+        setActiveNavRoute(root, (id === 'booking' || id === 'home') ? 'programs' : id);
         return;
       }
     }

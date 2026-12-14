@@ -74,7 +74,7 @@ test('ArticlesSection renders category filters, reading time, and parses deep-li
   assert.equal(getArticleSlugFromLocation({ hash: '', search: '?article=art-1' }), 'art-1');
 });
 
-test('SocialSection renders official channels dynamically with SVG icons and handles', () => {
+test('SocialSection renders official channels dynamically without icons and with handles', () => {
   const html = renderSocialSection([
     { platform: 'اینستاگرام', handle: '@CinemaTarbiyat', url: 'https://instagram.com/CinemaTarbiyat', iconKey: 'instagram', order: 1 },
     { platform: 'بله', handle: '@CinemaTarbiyat', url: 'https://ble.ir/CinemaTarbiyat', iconKey: 'bale', order: 2 },
@@ -82,5 +82,5 @@ test('SocialSection renders official channels dynamically with SVG icons and han
   assert.ok(html.includes('فضای مجازی'));
   assert.ok(html.includes('اینستاگرام'));
   assert.ok(html.includes('بله'));
-  assert.ok(html.includes('<svg'));
+  assert.equal(html.includes('<svg'), false);
 });

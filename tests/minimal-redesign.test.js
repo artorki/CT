@@ -153,22 +153,31 @@ test('PastEventsSection and ArticlesSection switch between single-item row and m
     },
   ];
 
-  assert.match(renderArticlesSection(oneArticle), /articles-grid is-single-item/);
-  assert.doesNotMatch(renderArticlesSection(twoArticles), /articles-grid is-single-item/);
+  assert.match(renderArticlesSection(oneArticle), /articles-slider-track is-single-item/);
+  assert.doesNotMatch(renderArticlesSection(twoArticles), /articles-slider-track is-single-item/);
 });
 
-test('SocialSection renders clean minimal link list', () => {
+test('SocialSection renders clean icon-free typographic link list', () => {
   const html = renderSocialSection([
     { platform: 'اینستاگرام', handle: '@CinemaTarbiyat', url: 'https://instagram.com/CinemaTarbiyat', iconKey: 'instagram' },
   ]);
-  assert.match(html, /class="social-minimal-list"/);
+  assert.match(html, /class="social-text-list"/);
+  assert.equal(html.includes('<svg'), false);
   assert.match(html, /اینستاگرام/);
   assert.match(html, /@CinemaTarbiyat/);
 });
 
-import { buildUnifiedProgramsList, renderProgramsSection } from '../src/components/ProgramsSection.js';
+import { renderLandingSection } from '../src/components/LandingSection.js';
+import { buildUnifiedProgramsList, renderProgramsSliderSection, renderProgramDetailPage } from '../src/components/ProgramsSection.js';
 
-test('ProgramsSection unifies upcoming and past events chronologically with grayscale past styling', () => {
+test('LandingSection renders 2/3-viewport logotype and short description', () => {
+  const html = renderLandingSection();
+  assert.match(html, /class="landing-hero"/);
+  assert.match(html, /سینماتربیت/);
+  assert.match(html, /class="landing-description"/);
+});
+
+test('ProgramsSection renders filmstrip slider and dedicated event detail pages', () => {
   const upcoming = {
     id: 'session-15',
     sessionNumber: 15,
@@ -194,23 +203,45 @@ test('ProgramsSection unifies upcoming and past events chronologically with gray
     },
   ];
 
-  const list = buildUnifiedProgramsList(upcoming, past, { sort: 'newest' });
+  const list = buildUnifiedProgramsList(upcoming, past);
   assert.equal(list.length, 2);
   assert.equal(list[0].id, 'session-15');
   assert.equal(list[0]._isUpcoming, true);
   assert.equal(list[1].id, 'session-14');
   assert.equal(list[1]._isUpcoming, false);
 
-  const html = renderProgramsSection({
-    upcomingEvent: upcoming,
-    pastEvents: past,
+  const sliderHtml = renderProgramsSliderSection({ upcomingEvent: upcoming, pastEvents: past });
+  assert.match(sliderHtml, /class="filmstrip-band"/);
+  assert.match(sliderHtml, /href="#program=session-15"/);
+  assert.match(sliderHtml, /film-frame-img is-grayscale/);
+
+  const detailUpcomingHtml = renderProgramDetailPage({
+    event: upcoming,
+    isUpcoming: true,
     remainingSeats: 40,
     totalSeats: 48,
     bookingSlotHtml: '<div id="booking-root"></div>',
   });
-  assert.match(html, /id="programs"/);
-  assert.match(html, /class="program-item is-upcoming"/);
-  assert.match(html, /class="program-item is-past"/);
-  assert.match(html, /program-poster-img is-grayscale/);
-  assert.match(html, /برگزارشده/);
+  assert.match(detailUpcomingHtml, /class="program-detail-page is-upcoming"/);
+  assert.match(detailUpcomingHtml, /id="booking-root"/);
+
+  const detailPastHtml = renderProgramDetailPage({ event: past[0], isUpcoming: false });
+  assert.match(detailPastHtml, /class="program-detail-page is-past"/);
+  assert.match(detailPastHtml, /poster-image is-grayscale/);
+});
+
+test('ArticlesSection renders folded-corner paper sheet slider', () => {
+  const html = renderArticlesSection([
+    {
+      id: 'art-1',
+      title: 'یادداشت اول',
+      author: 'نویسنده',
+      shamsiDate: '۱۸ آذر ۱۴۰۵',
+      category: 'یادداشت',
+      excerpt: 'چکیده',
+      contentMarkdown: 'متن',
+    },
+  ]);
+  assert.match(html, /class="articles-slider-track/);
+  assert.match(html, /class="article-sheet-fold"/);
 });

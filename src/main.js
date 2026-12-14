@@ -12,9 +12,10 @@ import { getAllData, getCachedSiteData, getSeatsStatus, reserveSeat } from './se
 import { renderHeader, initHeaderInteractions, initScrollSpy } from './components/Header.js';
 import { renderFooter } from './components/Footer.js';
 import { startCountdownTimer } from './components/UpcomingHero.js';
+import { renderLandingSection } from './components/LandingSection.js';
 import { renderBookingSection } from './components/BookingSection.js';
 import { renderTicketModal, initTicketModal } from './components/TicketModal.js';
-import { renderProgramsSection, initProgramsInteractions } from './components/ProgramsSection.js';
+import { renderProgramsSliderSection, renderProgramDetailPage, initProgramsSlider, initProgramDetailInteractions } from './components/ProgramsSection.js';
 import { renderArticlesSection, initArticlesInteractions } from './components/ArticlesSection.js';
 import { renderSocialSection } from './components/SocialSection.js';
 import { renderPageSkeleton } from './components/SkeletonLoader.js';
@@ -49,6 +50,19 @@ let seatRefreshPromise = null;
 
 function isAdminHash() {
   return typeof window !== 'undefined' && window.location.hash === '#admin';
+}
+
+function getSelectedProgramId() {
+  if (typeof window === 'undefined') return '';
+  const hash = String(window.location.hash || '');
+  const match = hash.match(/^#program=(.+)$/i);
+  if (match && match[1]) {
+    return decodeURIComponent(match[1]);
+  }
+  if (hash === '#booking' && state.siteData?.upcomingEvent?.id) {
+    return state.siteData.upcomingEvent.id;
+  }
+  return '';
 }
 
 function computeSeatCounts() {
@@ -131,33 +145,47 @@ function renderMainContent() {
           : ''
       }
 
-      <div id="home">
-        ${renderProgramsSection({
-          upcomingEvent,
-          pastEvents,
-          socials,
-          remainingSeats,
-          totalSeats,
-          registrationOpen: config?.registrationOpen !== false,
-          bookingSlotHtml: `<div id="booking-root">${renderBookingSection({
-            event: upcomingEvent,
-            config,
-            seatLayout,
-            occupiedSeatIds,
-            selectedSeats: state.selectedSeats,
-            formValues: state.formValues,
-            formError: state.formError,
-            seatNotice: state.seatNotice,
-            isSubmitting: state.isSubmitting,
-            isRefreshing: state.isRefreshing,
-            seatStatus: state.seatStatus,
-            seatError: state.seatError,
-            confirmedTicket: state.confirmedTicket,
-          })}</div>`,
-        })}
-      </div>
-      ${renderArticlesSection(articles)}
-      ${renderSocialSection(socials)}
+      ${(() => {
+        const selectedId = getSelectedProgramId();
+        if (selectedId) {
+          const isUpcoming = Boolean(upcomingEvent && upcomingEvent.id === selectedId);
+          const targetEvent = isUpcoming
+            ? upcomingEvent
+            : (pastEvents || []).find((p) => p.id === selectedId) || null;
+
+          return renderProgramDetailPage({
+            event: targetEvent,
+            isUpcoming,
+            remainingSeats,
+            totalSeats,
+            registrationOpen: config?.registrationOpen !== false,
+            bookingSlotHtml: isUpcoming
+              ? `<div id="booking-root">${renderBookingSection({
+                  event: upcomingEvent,
+                  config,
+                  seatLayout,
+                  occupiedSeatIds,
+                  selectedSeats: state.selectedSeats,
+                  formValues: state.formValues,
+                  formError: state.formError,
+                  seatNotice: state.seatNotice,
+                  isSubmitting: state.isSubmitting,
+                  isRefreshing: state.isRefreshing,
+                  seatStatus: state.seatStatus,
+                  seatError: state.seatError,
+                  confirmedTicket: state.confirmedTicket,
+                })}</div>`
+              : '',
+          });
+        }
+
+        return `
+          ${renderLandingSection()}
+          ${renderProgramsSliderSection({ upcomingEvent, pastEvents, socials })}
+          ${renderArticlesSection(articles)}
+          ${renderSocialSection(socials)}
+        `;
+      })()}
     </main>
   `;
 }
@@ -501,10 +529,30 @@ function renderFullApp(appRoot) {
     },
   });
 
-  // Ensure clicking any "#booking" CTA fetches fresh live seat status
+  // Clicking "رزرو صندلی" opens the upcoming event page at #booking and syncs live seats
   appRoot.querySelectorAll('a[href="#booking"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      refreshLiveSeats(appRoot);
+    link.addEventListener('click', (e) => {
+      if (!getSelectedProgramId() && state.siteData?.upcomingEvent?.id) {
+        e.preventDefault();
+        window.location.hash = `#program=${encodeURIComponent(state.siteData.upcomingEvent.id)}`;
+        renderFullApp(appRoot);
+        refreshLiveSeats(appRoot);
+        setTimeout(() => {
+          appRoot.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        refreshLiveSeats(appRoot);
+      }
+    });
+  });
+
+  // Back to home overview from a dedicated program page
+  appRoot.querySelectorAll('[data-back-home]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.location.hash = '#programs';
+      renderFullApp(appRoot);
+      appRoot.querySelector('#programs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
@@ -521,13 +569,23 @@ function renderFullApp(appRoot) {
   });
 
   if (!state.loading && state.siteData) {
-    stopCountdown = startCountdownTimer(appRoot);
-    bindBookingEvents(appRoot);
-    observeBookingEntrance(appRoot);
-    updateHeroCapacityBadge(appRoot);
-    initProgramsInteractions(appRoot, { upcomingEvent: state.siteData.upcomingEvent, pastEvents: state.siteData.pastEvents || [] });
-    initArticlesInteractions(appRoot, state.siteData.articles || []);
-    stopScrollSpy = initScrollSpy(appRoot);
+    const selectedId = getSelectedProgramId();
+    if (selectedId) {
+      const isUpcoming = Boolean(state.siteData.upcomingEvent && state.siteData.upcomingEvent.id === selectedId);
+      if (isUpcoming) {
+        stopCountdown = startCountdownTimer(appRoot);
+        bindBookingEvents(appRoot);
+        observeBookingEntrance(appRoot);
+        updateHeroCapacityBadge(appRoot);
+      } else {
+        const pastEv = (state.siteData.pastEvents || []).find((p) => p.id === selectedId);
+        initProgramDetailInteractions(appRoot, pastEv);
+      }
+    } else {
+      initProgramsSlider(appRoot);
+      initArticlesInteractions(appRoot, state.siteData.articles || []);
+      stopScrollSpy = initScrollSpy(appRoot);
+    }
   }
 }
 
@@ -651,12 +709,17 @@ function bootstrap() {
   window.addEventListener('hashchange', () => {
     if (isAdminHash()) {
       renderCurrentRoute(appRoot);
-    } else if (window.location.hash === '#booking' && state.siteData?.upcomingEvent) {
-      if (!appRoot.querySelector('#booking-root')) {
-        renderFullApp(appRoot);
+      return;
+    }
+    if (state.siteData && !state.loading) {
+      renderFullApp(appRoot);
+      if (getSelectedProgramId()) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (getSelectedProgramId() === state.siteData.upcomingEvent?.id) {
+          refreshLiveSeats(appRoot);
+        }
       }
-      refreshLiveSeats(appRoot);
-    } else if (!appRoot.querySelector('#main-content')) {
+    } else {
       renderCurrentRoute(appRoot);
     }
   });
