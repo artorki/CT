@@ -3,7 +3,8 @@
  * Follows Cinema Tarbiat brand tokens (Deep Petrol Teal + Warm Parchment).
  */
 
-.admin-auth-wrap {
+.admin-auth-wrap,
+.admin-auth-shell {
   min-height: 100dvh;
   display: flex;
   align-items: center;
@@ -26,15 +27,18 @@
   gap: var(--space-5);
 }
 
-.admin-brand-head {
+.admin-brand-head,
+.admin-auth-brand {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
-.admin-brand-logo {
+.admin-brand-logo,
+.admin-auth-logo {
   width: 52px;
   height: 52px;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--color-border-strong);
   object-fit: cover;
@@ -48,7 +52,8 @@
   color: var(--color-text-primary);
 }
 
-.admin-auth-sub {
+.admin-auth-sub,
+.admin-auth-subtitle {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   margin-top: 2px;
@@ -74,17 +79,20 @@
   gap: var(--space-4);
 }
 
-.admin-secret-input-wrap {
+.admin-secret-input-wrap,
+.admin-password-wrap {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.admin-secret-input-wrap .form-input {
+.admin-secret-input-wrap .form-input,
+.admin-password-wrap .form-input {
   padding-inline-end: 4.5rem;
 }
 
-.admin-toggle-vis {
+.admin-toggle-vis,
+.admin-toggle-eye {
   position: absolute;
   inset-inline-end: 0.5rem;
   padding: 0.35rem 0.65rem;
@@ -93,6 +101,15 @@
   font-weight: 700;
   color: var(--color-primary);
   background-color: var(--color-primary-soft);
+}
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.admin-auth-submit {
+  width: 100%;
 }
 
 .admin-remember-row {
@@ -118,14 +135,16 @@
 }
 
 /* Dashboard Shell */
-.admin-shell {
+.admin-shell,
+.admin-dashboard {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg-page);
 }
 
-.admin-topbar {
+.admin-topbar,
+.admin-header {
   position: sticky;
   top: 0;
   z-index: 60;
@@ -136,7 +155,8 @@
   box-shadow: var(--shadow-md);
 }
 
-.admin-topbar-inner {
+.admin-topbar-inner,
+.admin-header-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -145,37 +165,98 @@
   padding-block: var(--space-3);
 }
 
-.admin-topbar-brand {
+.admin-topbar-brand,
+.admin-header-brand {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
+.admin-live-dot {
+  width: 10px;
+  height: 10px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: #4ade80;
+  flex-shrink: 0;
+}
+
 .admin-topbar-logo {
   width: 40px;
   height: 40px;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-md);
   border: 1.5px solid rgba(219, 215, 182, 0.55);
   object-fit: cover;
 }
 
-.admin-topbar-title {
+.admin-topbar-title,
+.admin-header-title {
   font-family: var(--font-brand-display);
   font-size: var(--text-h3);
   font-weight: 800;
   line-height: 1.3;
 }
 
-.admin-topbar-sub {
+.admin-topbar-sub,
+.admin-header-event {
   font-size: var(--text-xs);
   color: var(--color-accent);
 }
 
-.admin-topbar-actions {
+.admin-topbar-actions,
+.admin-header-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.badge-reserved {
+  background-color: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning-text);
+}
+
+.badge-checkedin {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+.badge-canceled {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-error-text);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-bg-surface-alt);
+  color: var(--color-text-primary);
+}
+
+.btn-danger-text {
+  color: var(--color-error-text);
+}
+
+.btn-danger-text:hover:not(:disabled) {
+  background-color: var(--color-error-bg);
 }
 
 .admin-main {
@@ -605,7 +686,8 @@
 }
 
 .cms-item-media {
-  height: 160px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   background-color: var(--color-bg-surface-alt);
   display: flex;
   align-items: center;
@@ -699,7 +781,7 @@
 
 .cms-md-editor {
   min-height: 220px;
-  font-family: var(--font-sans);
+  font-family: var(--font-brand-body);
 }
 
 .cms-md-preview {
@@ -751,14 +833,18 @@
 }
 
 .cms-poster-thumb {
-  max-height: 180px;
+  width: 135px;
+  aspect-ratio: 3 / 4;
+  height: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .cms-cover-thumb {
-  max-height: 150px;
+  width: 224px;
+  aspect-ratio: 16 / 10;
+  height: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   object-fit: cover;
@@ -773,8 +859,9 @@
 
 .cms-gallery-thumb-item {
   position: relative;
-  width: 84px;
-  height: 84px;
+  width: 112px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--color-border);

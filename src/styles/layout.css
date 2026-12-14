@@ -42,6 +42,7 @@
 .brand-logo-wrap {
   width: 48px;
   height: 48px;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1.5px solid rgba(219, 215, 182, 0.55);
@@ -134,7 +135,7 @@
   color: var(--color-text-primary);
   font-weight: 700;
   padding-inline: 1.125rem;
-  min-height: 40px;
+  min-height: 44px;
 }
 
 .header-cta:hover {

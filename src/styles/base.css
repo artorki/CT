@@ -180,6 +180,12 @@ ol {
 }
 
 .aspect-gallery {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .aspect-gallery {
+    aspect-ratio: 16 / 9;
+  }
 }
