@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "source": "mock",
+    "lastUpdated": "2026-12-14T09:00:00+03:30",
+    "eventTitle": "سینماتربیت",
+    "tagline": "تماشا، نقد و گفتگوی تربیتی",
+    "organizer": "باشگاه امید | خانه هنر نوجوان فارس"
+  },
+  "upcomingEvent": {
+    "id": "session-15",
+    "sessionNumber": 15,
+    "sessionLabel": "جلسه ۱۵",
+    "status": "open",
+    "film": {
+      "titleFa": "بچه‌های آسمان",
+      "titleEn": "Children of Heaven",
+      "director": "مجید مجیدی",
+      "country": "ایران",
+      "releaseYearJalali": 1375,
+      "durationMinutes": 89,
+      "imdbRating": "8.2/10",
+      "ageRating": "مناسب خانواده و نوجوانان",
+      "synopsis": "علی پس از گم کردن کفش‌های خواهر کوچکش زهرا، برای آنکه پدر و مادر را نگران نکند تصمیم می‌گیرد کفش‌های خودش را نوبتی با او شریک شود؛ روایتی انسانی از مسئولیت‌پذیری، همدلی و عزت‌نفس در کودکی.",
+      "posterUrl": "./assets/logo.jpg",
+      "posterAspectRatio": "3/4"
+    },
+    "discussionTheme": "مسئولیت‌پذیری و همدلی در دنیای کودکی",
+    "guestSpeaker": {
+      "name": "دکتر سارا رضایی",
+      "role": "پژوهشگر روانشناسی تربیتی و منتقد سینما",
+      "bio": "مدرس دوره‌های سواد رسانه‌ای خانواده و نویسنده مقالات تحلیلی درباره بازنمایی کودکی و خانواده در سینمای ایران.",
+      "avatarUrl": ""
+    },
+    "schedule": {
+      "isoDate": "2026-12-23T18:00:00+03:30",
+      "jalaliDateText": "چهارشنبه ۲ دی ۱۴۰۵",
+      "timeText": "۱۸:۰۰ تا ۲۰:۳۰",
+      "doorsOpenText": "۱۷:۳۰"
+    },
+    "venue": {
+      "city": "شیراز",
+      "name": "پردیس سینمایی امین تارخ",
+      "hall": "سالن شماره ۲",
+      "address": "شیراز، بولوار شهید چمران، پردیس سینمایی امین تارخ",
+      "mapUrl": "https://maps.google.com/?q=Amin+Tarokh+Cinema+Shiraz"
+    },
+    "ticketing": {
+      "priceToman": 150000,
+      "totalCapacity": 48,
+      "remainingSeats": 29,
+      "maxSeatsPerBooking": 4,
+      "note": "ظرفیت محدود است؛ پس از ثبت رزرو، کد پیگیری و راهنمای نهایی‌سازی برای شما نمایش داده می‌شود."
+    }
+  },
+  "seatLayout": {
+    "hallName": "سالن شماره ۲ — پردیس سینمایی امین تارخ",
+    "screenLabel": "پرده نمایش",
+    "columnsPerSide": 4,
+    "aisleAfterColumn": 4,
+    "legend": [
+      { "status": "available", "label": "قابل رزرو" },
+      { "status": "selected", "label": "انتخاب شما" },
+      { "status": "reserved", "label": "رزروشده" },
+      { "status": "pending", "label": "در حال بررسی" },
+      { "status": "accessible", "label": "دسترسی آسان" }
+    ],
+    "rows": [
+      {
+        "rowId": "A",
+        "rowLabel": "الف",
+        "seats": [
+          { "id": "A1", "number": 1, "status": "accessible" },
+          { "id": "A2", "number": 2, "status": "accessible" },
+          { "id": "A3", "number": 3, "status": "available" },
+          { "id": "A4", "number": 4, "status": "available" },
+          { "id": "A5", "number": 5, "status": "available" },
+          { "id": "A6", "number": 6, "status": "available" },
+          { "id": "A7", "number": 7, "status": "reserved" },
+          { "id": "A8", "number": 8, "status": "reserved" }
+        ]
+      },
+      {
+        "rowId": "B",
+        "rowLabel": "ب",
+        "seats": [
+          { "id": "B1", "number": 1, "status": "available" },
+          { "id": "B2", "number": 2, "status": "available" },
+          { "id": "B3", "number": 3, "status": "reserved" },
+          { "id": "B4", "number": 4, "status": "reserved" },
+          { "id": "B5", "number": 5, "status": "reserved" },
+          { "id": "B6", "number": 6, "status": "pending" },
+          { "id": "B7", "number": 7, "status": "available" },
+          { "id": "B8", "number": 8, "status": "available" }
+        ]
+      },
+      {
+        "rowId": "C",
+        "rowLabel": "پ",
+        "seats": [
+          { "id": "C1", "number": 1, "status": "available" },
+          { "id": "C2", "number": 2, "status": "reserved" },
+          { "id": "C3", "number": 3, "status": "reserved" },
+          { "id": "C4", "number": 4, "status": "reserved" },
+          { "id": "C5", "number": 5, "status": "reserved" },
+          { "id": "C6", "number": 6, "status": "reserved" },
+          { "id": "C7", "number": 7, "status": "available" },
+          { "id": "C8", "number": 8, "status": "available" }
+        ]
+      },
+      {
+        "rowId": "D",
+        "rowLabel": "ت",
+        "seats": [
+          { "id": "D1", "number": 1, "status": "available" },
+          { "id": "D2", "number": 2, "status": "available" },
+          { "id": "D3", "number": 3, "status": "pending" },
+          { "id": "D4", "number": 4, "status": "reserved" },
+          { "id": "D5", "number": 5, "status": "reserved" },
+          { "id": "D6", "number": 6, "status": "available" },
+          { "id": "D7", "number": 7, "status": "available" },
+          { "id": "D8", "number": 8, "status": "available" }
+        ]
+      },
+      {
+        "rowId": "E",
+        "rowLabel": "ث",
+        "seats": [
+          { "id": "E1", "number": 1, "status": "available" },
+          { "id": "E2", "number": 2, "status": "available" },
+          { "id": "E3", "number": 3, "status": "reserved" },
+          { "id": "E4", "number": 4, "status": "reserved" },
+          { "id": "E5", "number": 5, "status": "available" },
+          { "id": "E6", "number": 6, "status": "available" },
+          { "id": "E7", "number": 7, "status": "available" },
+          { "id": "E8", "number": 8, "status": "available" }
+        ]
+      },
+      {
+        "rowId": "F",
+        "rowLabel": "ج",
+        "seats": [
+          { "id": "F1", "number": 1, "status": "reserved" },
+          { "id": "F2", "number": 2, "status": "reserved" },
+          { "id": "F3", "number": 3, "status": "available" },
+          { "id": "F4", "number": 4, "status": "available" },
+          { "id": "F5", "number": 5, "status": "available" },
+          { "id": "F6", "number": 6, "status": "available" },
+          { "id": "F7", "number": 7, "status": "available" },
+          { "id": "F8", "number": 8, "status": "available" }
+        ]
+      }
+    ]
+  },
+  "pastEvents": [
+    {
+      "id": "session-14",
+      "sessionNumber": 14,
+      "filmTitleFa": "خورشید",
+      "filmTitleEn": "The Sun",
+      "director": "مجید مجیدی",
+      "releaseYearJalali": 1398,
+      "imdbRating": "7.1/10",
+      "discussionTheme": "ماجرای کودکی در سایه نابرابری",
+      "guestSpeaker": {
+        "name": "حمید کثیری",
+        "role": "پژوهشگر و فعال حوزه رسانه و تربیت"
+      },
+      "jalaliDateText": "چهارشنبه ۲۵ آذر ۱۴۰۵",
+      "venue": "شیراز، پردیس سینمایی امین تارخ",
+      "attendeesCount": 48,
+      "summary": "در چهاردهمین نشست سینماتربیت، فیلم «خورشید» با محوریت عدالت آموزشی، کار کودک و نقش مدرسه به‌عنوان پناهگاه اجتماعی مورد نقد و گفتگوی جمعی قرار گرفت.",
+      "gallery": [
+        {
+          "id": "s14-g1",
+          "caption": "لحظه آغاز نشست نقد و گفتگوی تربیتی با همراهی حمید کثیری",
+          "aspectRatio": "16/9",
+          "url": ""
+        },
+        {
+          "id": "s14-g2",
+          "caption": "پرسش و پاسخ شرکت‌کنندگان پس از اکران فیلم خورشید",
+          "aspectRatio": "16/9",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "session-13",
+      "sessionNumber": 13,
+      "filmTitleFa": "انجمن شاعران مرده",
+      "filmTitleEn": "Dead Poets Society",
+      "director": "پیتر ویر",
+      "releaseYearJalali": 1368,
+      "imdbRating": "8.1/10",
+      "discussionTheme": "آموزش خلاقانه در برابر انضباط سنتی",
+      "guestSpeaker": {
+        "name": "احمدرضا کاوه",
+        "role": "معلم و پژوهشگر تعلیم و تربیت"
+      },
+      "jalaliDateText": "چهارشنبه ۱۱ آذر ۱۴۰۵",
+      "venue": "شیراز، پردیس سینمایی امین تارخ",
+      "attendeesCount": 45,
+      "summary": "بررسی نسبت میان آزادی فکری نوجوان، مسئولیت معلم و انتظارات خانواده با تکیه بر سکانس‌های کلیدی فیلم.",
+      "gallery": [
+        {
+          "id": "s13-g1",
+          "caption": "جمع‌بندی بخش نخست گفتگو درباره نقش معلم الهام‌بخش",
+          "aspectRatio": "16/9",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "session-12",
+      "sessionNumber": 12,
+      "filmTitleFa": "خانه دوست کجاست؟",
+      "filmTitleEn": "Where Is the Friend's House?",
+      "director": "عباس کیارستمی",
+      "releaseYearJalali": 1365,
+      "imdbRating": "8.0/10",
+      "discussionTheme": "شنیدن صدای کودک در جهان بزرگسالان",
+      "guestSpeaker": {
+        "name": "مریم بهرامی",
+        "role": "نویسنده و پژوهشگر ادبیات و سینمای کودک"
+      },
+      "jalaliDateText": "چهارشنبه ۲۷ آبان ۱۴۰۵",
+      "venue": "شیراز، پردیس سینمایی امین تارخ",
+      "attendeesCount": 42,
+      "summary": "نگاهی به وجدان اخلاقی کودک، پیگیری بی‌ادعای احمد و فاصله ارتباطی میان نسل‌ها در ساختارهای تربیتی.",
+      "gallery": [
+        {
+          "id": "s12-g1",
+          "caption": "نمای کلی سالن و گفتگوی پایانی جلسه دوازدهم",
+          "aspectRatio": "16/9",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-collective-problems",
+      "slug": "collective-problems-not-individual",
+      "category": "یادداشت",
+      "title": "مشکلات ما اغلب جمعی است، نه فردی!",
+      "excerpt": "چرا بسیاری از چالش‌های تربیتی و آموزشی را نمی‌توان تنها با توصیه‌های فردی حل کرد و سینما چگونه به دیدن بافت اجتماعی کمک می‌کند؟",
+      "author": {
+        "name": "احمدرضا کاوه",
+        "role": "معلم و پژوهشگر تعلیم و تربیت"
+      },
+      "jalaliDateText": "۱۸ آذر ۱۴۰۵",
+      "readingTimeMinutes": 4,
+      "tags": ["تعلیم و تربیت", "مدرسه", "جامعه"],
+      "markdown": "## چرا نگاه فردمحور کافی نیست؟\n\nدر بسیاری از گفتگوهای روزمره درباره مدرسه و تربیت، نخستین واکنش ما جستجوی مقصر در سطح فردی است؛ گویی اگر یک دانش‌آموز بیشتر تلاش کند یا یک والد تکنیک تازه‌ای بیاموزد، مسئله به پایان می‌رسد.\n\n### نقش روایت سینمایی در دیدن زمینه‌ها\n\nسینمای اندیشه‌ورز به ما فرصت می‌دهد از قضاوت شتاب‌زده فاصله بگیریم و **ساختارها، نسبت‌ها و شرایط مشترک** را ببینیم. وقتی در جمعی مانند سینماتربیت کنار هم فیلم می‌بینیم و گفتگو می‌کنیم، تجربه‌های به‌ظاهر شخصی به یک پرسش مشترک تبدیل می‌شوند.\n\n- گوش دادن به روایت دیگری، زاویه دید ما را گسترش می‌دهد.\n- مسئله‌یابی جمعی، مسیر راهکارهای پایدارتر را باز می‌کند."
+    },
+    {
+      "id": "art-cinema-as-dialogue",
+      "slug": "cinema-as-safe-space-for-dialogue",
+      "category": "نقد و نظر",
+      "title": "سینما به‌مثابه فضای امن گفتگوی بین‌نسلی",
+      "excerpt": "چگونه تماشای مشترک یک فیلم می‌تواند زبان تازه‌ای میان والدین، مربیان و نوجوانان ایجاد کند؟",
+      "author": {
+        "name": "حمید کثیری",
+        "role": "پژوهشگر و فعال حوزه رسانه و تربیت"
+      },
+      "jalaliDateText": "۶ آذر ۱۴۰۵",
+      "readingTimeMinutes": 5,
+      "tags": ["رسانه", "نوجوان", "گفتگو"],
+      "markdown": "## وقتی تصویر، واسطه گفتگو می‌شود\n\nگفتگوی مستقیم درباره دغدغه‌های نوجوانان گاهی به دلیل حساسیت‌های عاطفی به بن‌بست می‌رسد. فیلم اما یک **فضای میانی امن** می‌سازد: می‌توانیم درباره شخصیت‌های روی پرده صحبت کنیم و بی‌آنکه کسی احساس بازخواست شدن داشته باشد، به تجربه خودمان نزدیک شویم.\n\n### سه پرسش کلیدی پس از هر اکران\n\n1. کدام لحظه فیلم بیشتر از همه شما را متوقف کرد؟\n2. اگر جای یکی از شخصیت‌ها بودید، چه انتخاب دیگری ممکن بود؟\n3. این روایت کدام پرسش امروز ما را در خانه یا مدرسه یادآوری می‌کند؟"
+    },
+    {
+      "id": "art-watching-with-eyes-open",
+      "slug": "how-to-prepare-for-screening-discussion",
+      "category": "راهنما",
+      "title": "چگونه از یک نشست اکران و نقد بیشترین بهره را ببریم؟",
+      "excerpt": "چند پیشنهاد ساده برای تماشای فعال‌تر فیلم و مشارکت اثرگذار در بخش گفتگوی سینماتربیت.",
+      "author": {
+        "name": "تحریریه سینماتربیت",
+        "role": "باشگاه امید | خانه هنر نوجوان فارس"
+      },
+      "jalaliDateText": "۲۲ آبان ۱۴۰۵",
+      "readingTimeMinutes": 3,
+      "tags": ["راهنمای شرکت‌کنندگان", "نقد فیلم"],
+      "markdown": "## تماشای فعال چیست؟\n\nدر سینماتربیت هدف تنها سرگرمی یا صرفاً سخنرانی یک‌طرفه نیست؛ کیفیت هر جلسه از **مشارکت آگاهانه حاضران** شکل می‌گیرد.\n\n- پیش از شروع فیلم، عنوان محور گفتگو را مرور کنید.\n- به جزئیات میزانسن، سکوت‌ها و واکنش شخصیت‌های فرعی توجه داشته باشید.\n- در بخش گفتگو، به‌جای خلاصه کردن داستان، برداشت یا پرسش اصلی خود را با جمع در میان بگذارید."
+    }
+  ],
+  "socialLinks": [
+    {
+      "id": "instagram",
+      "name": "اینستاگرام",
+      "handle": "@CinemaTarbiyat",
+      "url": "https://instagram.com/CinemaTarbiyat"
+    },
+    {
+      "id": "eitaa",
+      "name": "ایتا",
+      "handle": "@CinemaTarbiyat",
+      "url": "https://eitaa.com/CinemaTarbiyat"
+    },
+    {
+      "id": "telegram",
+      "name": "تلگرام",
+      "handle": "@CinemaTarbiyat",
+      "url": "https://t.me/CinemaTarbiyat"
+    },
+    {
+      "id": "virasty",
+      "name": "ویراستی",
+      "handle": "@CinemaTarbiyat",
+      "url": "https://virasty.com/CinemaTarbiyat"
+    }
+  ]
+}

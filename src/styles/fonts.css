@@ -1,0 +1,35 @@
+/**
+ * Brand Font Configuration & Easy Swap Mechanism
+ * ----------------------------------------------
+ * Default: Vazirmatn (loaded via Google Fonts in index.html, with Persian numerals ss01).
+ *
+ * HOW TO SWAP IN A CUSTOM BRAND FONT (e.g., Peyda, YekanBakh, Kalameh, IranSansX):
+ * 1. Place your .woff2 files inside `public/fonts/`.
+ * 2. Uncomment the @font-face rules below and update the file paths.
+ * 3. Change `--font-brand-display` and `--font-brand-body` below to put your font first.
+ */
+
+/*
+@font-face {
+  font-family: 'CinemaTarbiatBrand';
+  src: url('/fonts/BrandFont-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CinemaTarbiatBrand';
+  src: url('/fonts/BrandFont-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* Swap 'Vazirmatn' with 'CinemaTarbiatBrand', 'Vazirmatn' when custom WOFF2 fonts are added */
+  --font-brand-display: 'Vazirmatn', 'Tahoma', system-ui, -apple-system, sans-serif;
+  --font-brand-body: 'Vazirmatn', 'Tahoma', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', monospace;
+}
