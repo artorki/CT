@@ -1,8 +1,9 @@
 import { escapeHtml, getCountdownParts, toPersianDigits } from '../utils/format.js';
+import { resolveEventPosterUrl } from '../utils/media.js';
 
 /**
- * Renders the Upcoming Event Hero & Details section, or a graceful Persian Empty State
- * if no upcoming event is currently scheduled.
+ * Renders the Upcoming Event Hero & Details section, optionally containing the
+ * integrated booking subsection directly underneath inside the same event section.
  *
  * @param {object} options
  * @param {object | null} options.event
@@ -10,6 +11,7 @@ import { escapeHtml, getCountdownParts, toPersianDigits } from '../utils/format.
  * @param {number} options.remainingSeats
  * @param {number} options.totalSeats
  * @param {boolean} options.registrationOpen
+ * @param {string} [options.bookingSlotHtml='']
  * @returns {string}
  */
 export function renderUpcomingHero({
@@ -18,27 +20,39 @@ export function renderUpcomingHero({
   remainingSeats = 0,
   totalSeats = 0,
   registrationOpen = true,
+  bookingSlotHtml = '',
 } = {}) {
   if (!event) {
     return renderNoUpcomingEvent(socials);
   }
 
   const countdown = event.isoDate ? getCountdownParts(event.isoDate) : null;
-  const speakerInitial = event.guestName ? event.guestName.trim().charAt(0) : 'م';
+  const posterSrc = resolveEventPosterUrl(event.posterUrl);
+
+  const posterMediaHtml = posterSrc
+    ? `<img
+        src="${escapeHtml(posterSrc)}"
+        alt="پوستر رویداد ${escapeHtml(event.filmTitle)}"
+        class="poster-image"
+        loading="eager"
+      />`
+    : `<div class="poster-neutral-placeholder" role="img" aria-label="پوستر فیلم ${escapeHtml(event.filmTitle)}">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />
+        </svg>
+        <span class="poster-placeholder-kicker">اکران و گفت‌وگو</span>
+        <strong class="poster-placeholder-title">${escapeHtml(event.filmTitle)}</strong>
+      </div>`;
 
   return `
-    <section id="upcoming" class="hero-section" aria-labelledby="upcoming-event-title">
+    <section id="upcoming" class="hero-section event-stage-section" aria-labelledby="upcoming-event-title">
       <div class="container">
         <div class="hero-grid">
-          <!-- Full Aspect-Ratio Event Poster (zero awkward cropping) -->
+          <!-- Clean Borderless Event Poster (preserves full aspect ratio) -->
           <div class="hero-poster-col">
-            <figure class="poster-frame">
-              <img
-                src="${escapeHtml(event.posterUrl || './assets/poster-upcoming.jpg')}"
-                alt="پوستر رویداد ${escapeHtml(event.filmTitle)}"
-                class="poster-image"
-                loading="eager"
-              />
+            <figure class="poster-figure">
+              ${posterMediaHtml}
               ${
                 event.sessionLabel
                   ? `<span class="poster-session-badge">${escapeHtml(toPersianDigits(event.sessionLabel))}</span>`
@@ -47,7 +61,7 @@ export function renderUpcomingHero({
             </figure>
           </div>
 
-          <!-- Event Details, Guest Speaker, Venue, Countdown & CTAs -->
+          <!-- Typographic Hierarchy: Title -> Topic -> Description -> Unified Info Block -> Primary CTA -->
           <div class="hero-details-col">
             <div class="hero-eyebrow-row">
               <span class="pill-badge pill-primary">برنامه پیش‌رو</span>
@@ -58,18 +72,19 @@ export function renderUpcomingHero({
               }
             </div>
 
-            <h1 id="upcoming-event-title" class="hero-title">
-              فیلم سینمایی «${escapeHtml(event.filmTitle)}»
-            </h1>
-
-            ${
-              event.topic
-                ? `<div class="hero-topic-bar">
-                    <span class="hero-topic-label">محور گفتگو:</span>
-                    <span class="hero-topic-text">${escapeHtml(event.topic)}</span>
-                  </div>`
-                : ''
-            }
+            <div class="hero-heading-group">
+              <h1 id="upcoming-event-title" class="hero-title">
+                فیلم سینمایی «${escapeHtml(event.filmTitle)}»
+              </h1>
+              ${
+                event.topic
+                  ? `<p class="hero-topic-line">
+                      <span class="hero-topic-prefix">محور گفت‌وگو:</span>
+                      <span>${escapeHtml(event.topic)}</span>
+                    </p>`
+                  : ''
+              }
+            </div>
 
             ${
               event.description
@@ -77,83 +92,49 @@ export function renderUpcomingHero({
                 : ''
             }
 
-            <!-- Live Countdown Timer -->
-            ${
-              countdown
-                ? `<div class="countdown-box" data-countdown-target="${escapeHtml(event.isoDate)}" aria-live="off">
-                    <span class="countdown-label">${countdown.expired ? 'زمان برگزاری فرا رسیده است' : 'زمان باقی‌مانده تا آغاز اکران:'}</span>
-                    <div class="countdown-grid">
-                      <div class="countdown-unit">
-                        <span class="countdown-value" data-cd="days">${countdown.days}</span>
-                        <span class="countdown-name">روز</span>
-                      </div>
-                      <div class="countdown-unit">
-                        <span class="countdown-value" data-cd="hours">${countdown.hours}</span>
-                        <span class="countdown-name">ساعت</span>
-                      </div>
-                      <div class="countdown-unit">
-                        <span class="countdown-value" data-cd="minutes">${countdown.minutes}</span>
-                        <span class="countdown-name">دقیقه</span>
-                      </div>
-                      <div class="countdown-unit">
-                        <span class="countdown-value" data-cd="seconds">${countdown.seconds}</span>
-                        <span class="countdown-name">ثانیه</span>
-                      </div>
-                    </div>
-                  </div>`
-                : ''
-            }
+            <!-- Unified Editorial Metadata Block (Guest, Date/Time, Venue + Map) -->
+            <dl class="event-info-block">
+              ${
+                event.guestName
+                  ? `<div class="event-info-row">
+                      <dt class="event-info-label">مهمان و کارشناس نشست</dt>
+                      <dd class="event-info-value">
+                        <strong class="event-info-primary">${escapeHtml(event.guestName)}</strong>
+                        ${
+                          event.guestRole || event.guestBio
+                            ? `<span class="event-info-sub">${escapeHtml(
+                                [event.guestRole, event.guestBio].filter(Boolean).join(' — ')
+                              )}</span>`
+                            : ''
+                        }
+                      </dd>
+                    </div>`
+                  : ''
+              }
 
-            <!-- Guest Speaker Card -->
-            ${
-              event.guestName
-                ? `<div class="speaker-card">
-                    <div class="speaker-avatar" aria-hidden="true">${escapeHtml(speakerInitial)}</div>
-                    <div class="speaker-body">
-                      <span class="speaker-eyebrow">با همراهی مهمان و کارشناس نشست</span>
-                      <h2 class="speaker-name">${escapeHtml(event.guestName)}</h2>
-                      ${event.guestRole ? `<p class="speaker-role">${escapeHtml(event.guestRole)}</p>` : ''}
-                      ${event.guestBio ? `<p class="speaker-bio">${escapeHtml(event.guestBio)}</p>` : ''}
-                    </div>
-                  </div>`
-                : ''
-            }
-
-            <!-- Date, Time & Venue with Open in Map -->
-            <div class="event-meta-cards">
-              <div class="event-meta-card">
-                <div class="event-meta-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                  </svg>
-                </div>
-                <div>
-                  <span class="event-meta-label">تاریخ و ساعت برگزاری</span>
-                  <strong class="event-meta-value">${escapeHtml(toPersianDigits(event.shamsiDate))}</strong>
-                  <span class="event-meta-sub">ساعت ${escapeHtml(toPersianDigits(event.time))}</span>
-                </div>
+              <div class="event-info-row">
+                <dt class="event-info-label">زمان برگزاری</dt>
+                <dd class="event-info-value">
+                  <strong class="event-info-primary">${escapeHtml(toPersianDigits(event.shamsiDate))}</strong>
+                  ${
+                    event.time
+                      ? `<span class="event-info-sub">ساعت ${escapeHtml(toPersianDigits(event.time))}</span>`
+                      : ''
+                  }
+                </dd>
               </div>
 
-              <div class="event-meta-card">
-                <div class="event-meta-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
-                    <circle cx="12" cy="11" r="2.2" />
-                  </svg>
-                </div>
-                <div class="event-meta-venue-body">
-                  <span class="event-meta-label">مکان برگزاری</span>
-                  <strong class="event-meta-value">${escapeHtml(event.venue)}</strong>
+              <div class="event-info-row">
+                <dt class="event-info-label">مکان برگزاری</dt>
+                <dd class="event-info-value event-info-venue">
+                  <strong class="event-info-primary">${escapeHtml(event.venue)}</strong>
                   ${
                     event.mapUrl
                       ? `<a
                           href="${escapeHtml(event.mapUrl)}"
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="map-link-btn"
+                          class="event-map-link"
                         >
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
@@ -164,11 +145,29 @@ export function renderUpcomingHero({
                         </a>`
                       : ''
                   }
-                </div>
+                </dd>
               </div>
-            </div>
+            </dl>
 
-            <!-- Action CTAs -->
+            <!-- Live Countdown (Minimal Flat Strip) -->
+            ${
+              countdown
+                ? `<div class="countdown-strip" data-countdown-target="${escapeHtml(event.isoDate)}" aria-live="off">
+                    <span class="countdown-label">${countdown.expired ? 'زمان برگزاری فرا رسیده است' : 'تا آغاز اکران:'}</span>
+                    <div class="countdown-inline-units">
+                      <span class="countdown-inline-unit"><strong data-cd="days">${countdown.days}</strong> روز</span>
+                      <span class="countdown-sep" aria-hidden="true">·</span>
+                      <span class="countdown-inline-unit"><strong data-cd="hours">${countdown.hours}</strong> ساعت</span>
+                      <span class="countdown-sep" aria-hidden="true">·</span>
+                      <span class="countdown-inline-unit"><strong data-cd="minutes">${countdown.minutes}</strong> دقیقه</span>
+                      <span class="countdown-sep" aria-hidden="true">·</span>
+                      <span class="countdown-inline-unit"><strong data-cd="seconds">${countdown.seconds}</strong> ثانیه</span>
+                    </div>
+                  </div>`
+                : ''
+            }
+
+            <!-- Single Clear Primary Action -->
             <div class="hero-cta-row">
               <a href="#booking" class="btn btn-primary hero-primary-cta">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -177,16 +176,11 @@ export function renderUpcomingHero({
                 </svg>
                 <span>انتخاب صندلی و ثبت‌نام</span>
               </a>
-              <button type="button" class="btn btn-secondary" data-open-ticket-modal>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-                  <path d="M13 5v2M13 17v2M13 11v2" />
-                </svg>
-                <span>پیگیری یا لغو بلیط</span>
-              </button>
             </div>
           </div>
         </div>
+
+        ${bookingSlotHtml}
       </div>
     </section>
   `;
@@ -214,13 +208,7 @@ export function renderNoUpcomingEvent(socials = []) {
   return `
     <section id="upcoming" class="empty-hero-section" aria-labelledby="no-event-heading">
       <div class="container">
-        <div class="empty-state-card">
-          <div class="empty-state-icon" aria-hidden="true">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />
-            </svg>
-          </div>
+        <div class="empty-state-block">
           <span class="pill-badge pill-primary">اطلاع‌رسانی برنامه بعدی</span>
           <h1 id="no-event-heading" class="empty-state-title">
             در حال حاضر اکران جدیدی زمان‌بندی نشده است
@@ -230,9 +218,6 @@ export function renderNoUpcomingEvent(socials = []) {
           </p>
           <div class="empty-state-actions">
             ${socialButtons}
-            <button type="button" class="btn btn-primary" data-open-ticket-modal>
-              پیگیری بلیط جلسات قبلی
-            </button>
           </div>
         </div>
       </div>
@@ -248,22 +233,27 @@ export function renderNoUpcomingEvent(socials = []) {
 export function startCountdownTimer(root) {
   const box = root.querySelector('[data-countdown-target]');
   if (!box) return () => {};
-  const target = box.getAttribute('data-countdown-target');
-  if (!target) return () => {};
 
-  const update = () => {
-    const parts = getCountdownParts(target);
-    const daysEl = box.querySelector('[data-cd="days"]');
-    const hoursEl = box.querySelector('[data-cd="hours"]');
-    const minsEl = box.querySelector('[data-cd="minutes"]');
-    const secsEl = box.querySelector('[data-cd="seconds"]');
+  const targetIso = box.getAttribute('data-countdown-target');
+  const daysEl = box.querySelector('[data-cd="days"]');
+  const hoursEl = box.querySelector('[data-cd="hours"]');
+  const minsEl = box.querySelector('[data-cd="minutes"]');
+  const secsEl = box.querySelector('[data-cd="seconds"]');
+  const labelEl = box.querySelector('.countdown-label');
+
+  const tick = () => {
+    const parts = getCountdownParts(targetIso);
+    if (!parts) return;
     if (daysEl) daysEl.textContent = parts.days;
     if (hoursEl) hoursEl.textContent = parts.hours;
     if (minsEl) minsEl.textContent = parts.minutes;
     if (secsEl) secsEl.textContent = parts.seconds;
+    if (parts.expired && labelEl) {
+      labelEl.textContent = 'زمان برگزاری فرا رسیده است';
+    }
   };
 
-  update();
-  const id = setInterval(update, 1000);
-  return () => clearInterval(id);
+  tick();
+  const id = window.setInterval(tick, 1000);
+  return () => window.clearInterval(id);
 }

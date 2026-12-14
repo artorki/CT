@@ -1,5 +1,19 @@
 import { escapeHtml, toPersianDigits } from '../utils/format.js';
-import { resolveImageUrl } from '../utils/media.js';
+import { resolveEventPosterUrl, resolveImageUrl } from '../utils/media.js';
+
+function renderEventPosterMedia(ev, imgClass = 'archive-poster-img') {
+  const posterSrc = resolveEventPosterUrl(ev?.posterUrl);
+  if (posterSrc) {
+    return `<img src="${escapeHtml(posterSrc)}" alt="پوستر جلسه ${escapeHtml(ev.filmTitle)}" class="${imgClass}" loading="lazy" />`;
+  }
+  return `<div class="poster-neutral-placeholder poster-neutral-compact" role="img" aria-label="پوستر فیلم ${escapeHtml(ev.filmTitle)}">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />
+    </svg>
+    <strong class="poster-placeholder-title">${escapeHtml(ev.filmTitle)}</strong>
+  </div>`;
+}
 
 /**
  * Filters and sorts past events (default: newest to oldest by sessionNumber / index).
@@ -40,12 +54,7 @@ export function renderPastEventsSection(events = [], { query = '', sort = 'newes
                   aria-label="مشاهده جزئیات و گزارش تصویری فیلم ${escapeHtml(ev.filmTitle)}"
                 >
                   <div class="archive-poster-wrap">
-                    <img
-                      src="${escapeHtml(resolveImageUrl(ev.posterUrl || './assets/poster-upcoming.jpg'))}"
-                      alt="پوستر جلسه ${escapeHtml(ev.filmTitle)}"
-                      class="archive-poster-img"
-                      loading="lazy"
-                    />
+                    ${renderEventPosterMedia(ev, 'archive-poster-img')}
                     ${
                       ev.sessionNumber
                         ? `<span class="archive-session-pill">جلسه ${toPersianDigits(ev.sessionNumber)}</span>`
@@ -123,7 +132,7 @@ export function renderPastEventsSection(events = [], { query = '', sort = 'newes
           </div>
         </div>
 
-        <div class="archive-grid" id="archive-grid">
+        <div class="archive-grid${filtered.length === 1 ? ' is-single-item' : ''}" id="archive-grid">
           ${cardsHtml}
         </div>
       </div>
@@ -203,6 +212,7 @@ export function initPastEventsInteractions(root, events = []) {
   const rerenderGrid = () => {
     const filtered = filterAndSortPastEvents(events, { query: currentQuery, sort: currentSort });
     if (countPill) countPill.textContent = `${toPersianDigits(filtered.length)} نشست`;
+    gridEl.classList.toggle('is-single-item', filtered.length === 1);
 
     if (filtered.length === 0) {
       gridEl.innerHTML = `
@@ -224,12 +234,7 @@ export function initPastEventsInteractions(root, events = []) {
               aria-label="مشاهده جزئیات و گزارش تصویری فیلم ${escapeHtml(ev.filmTitle)}"
             >
               <div class="archive-poster-wrap">
-                <img
-                  src="${escapeHtml(resolveImageUrl(ev.posterUrl || './assets/poster-upcoming.jpg'))}"
-                  alt="پوستر جلسه ${escapeHtml(ev.filmTitle)}"
-                  class="archive-poster-img"
-                  loading="lazy"
-                />
+                ${renderEventPosterMedia(ev, 'archive-poster-img')}
                 ${
                   ev.sessionNumber
                     ? `<span class="archive-session-pill">جلسه ${toPersianDigits(ev.sessionNumber)}</span>`
@@ -351,7 +356,7 @@ export function initPastEventsInteractions(root, events = []) {
       <div class="past-detail-grid">
         <div class="past-detail-poster">
           <img
-            src="${escapeHtml(resolveImageUrl(ev.posterUrl || './assets/poster-upcoming.jpg'))}"
+            src="${escapeHtml(resolveEventPosterUrl(ev.posterUrl))}"
             alt="پوستر ${escapeHtml(ev.filmTitle)}"
             class="past-detail-poster-img"
           />

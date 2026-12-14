@@ -1,22 +1,31 @@
 /**
- * Cinema Tarbiat — Flat Editorial Grid System & Mobile RTL Stability Layer
+ * Cinema Tarbiat — Minimalist Editorial Design System & RTL Stability Layer
  *
- * 1. Eliminates mobile RTL horizontal overflow (root cause: CSS Grid items
- *    defaulting to `min-width: auto` around wide children like `.seat-map-stage`).
- * 2. Enforces a disciplined flat visual language inspired by Cinema Tarbiat's
- *    print posters: crisp 1.5px–2px borders, zero drop shadows, alternating
- *    solid section bands, and clear structural grid modules.
+ * Design principles:
+ * 1. Brand identity anchored in logo, petrol teal (#02636D) & warm cream (#F7F4ED / #DED3BD),
+ *    with the chevron motif restricted strictly to the header surface.
+ * 2. Zero decorative frames, drop shadows, or nested boxes on posters, speaker info,
+ *    event metadata, or booking containers. Borders/boxes are reserved for buttons,
+ *    short status pills, functional inputs, and seat controls.
+ * 3. Clear RTL typographic hierarchy, fixed spacing rhythm, adaptive 1-item row vs.
+ *    multi-column grid for Archive & Articles, integrated booking form inside Upcoming,
+ *    dual-cue seat states, high-contrast social links, and rock-solid mobile RTL viewport.
  */
 
 /* ==========================================================================
-   1. ROCK-SOLID MOBILE VIEWPORT & RTL OVERFLOW GUARD
+   1. ROCK-SOLID MOBILE VIEWPORT, RTL OVERFLOW GUARD & ANCHOR OFFSET
    ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
 
 html,
 body {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
+  background-color: var(--color-bg-page);
 }
 
 #app,
@@ -24,17 +33,29 @@ body {
 main,
 header,
 footer,
-section {
+section,
+.booking-subsection {
   max-width: 100%;
 }
 
-/* Prevent any CSS Grid or Flex child from blowing past viewport width on mobile */
+/* Sticky header scroll-margin offset for all navigable anchors */
+#home,
+#upcoming,
+#booking,
+#archive,
+#articles,
+#socials {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* Prevent CSS Grid or Flex children from causing horizontal page scroll */
 .hero-grid > *,
+.booking-unified-form > *,
 .booking-grid > *,
-.event-meta-cards > *,
+.event-info-block > *,
 .archive-grid > *,
 .articles-grid > *,
-.social-cards-grid > *,
+.social-minimal-list > *,
 .footer-grid > *,
 .past-detail-grid > *,
 .cms-form-grid > *,
@@ -45,73 +66,84 @@ section {
   max-width: 100%;
 }
 
-.seat-map-card,
-.booking-form-card {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
+/* Strong, unmistakable keyboard focus indicator everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
-.seat-map-viewport {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  border: 1.5px solid var(--color-border);
-  background-color: var(--color-bg-page);
-  padding: var(--space-4) var(--space-3);
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
-   2. FLAT EDITORIAL SECTION BANDS & CLEAR VISUAL BOUNDARIES
+   2. HEADER (THE SINGLE SURFACE USING THE BRAND CHEVRON MOTIF) & FOOTER
    ========================================================================== */
 
 .site-header {
+  background-color: var(--color-primary);
+  background-image: var(--pattern-chevron-dark);
   box-shadow: none;
-  border-bottom: 3px solid var(--color-secondary);
+  border-bottom: 2px solid var(--color-secondary);
 }
+
+.site-footer {
+  background-color: var(--color-primary-deep);
+  background-image: none;
+  border-top: 2px solid var(--color-secondary);
+}
+
+.nav-link.is-active {
+  background-color: rgba(222, 211, 189, 0.22);
+  color: var(--color-text-on-dark);
+  box-shadow: inset 0 -2px 0 var(--color-secondary);
+}
+
+.mobile-drawer {
+  background-color: var(--color-primary-deep);
+  background-image: none;
+}
+
+/* ==========================================================================
+   3. CLEAN SECTION BANDS (PLAIN BACKGROUNDS BEHIND CONTENT & BOOKING)
+   ========================================================================== */
 
 .hero-section {
   background-color: var(--color-bg-page);
-  background-image: var(--pattern-chevron-light);
-  border-bottom: 2px solid var(--color-border-strong);
-  padding-block: var(--space-6) var(--space-8);
-}
-
-.booking-section {
-  background-color: var(--color-bg-surface);
-  border-bottom: 2px solid var(--color-border-strong);
+  background-image: none !important;
+  border-bottom: 1.5px solid var(--color-border);
   padding-block: var(--space-8) var(--space-12);
 }
 
 .archive-section {
-  background-color: var(--color-bg-surface-alt);
+  background-color: var(--color-bg-surface);
+  background-image: none;
   border-top: none;
-  border-bottom: 2px solid var(--color-border-strong);
-  padding-block: var(--space-8) var(--space-12);
+  border-bottom: 1.5px solid var(--color-border);
+  padding-block: var(--space-10) var(--space-12);
 }
 
 .articles-section {
   background-color: var(--color-bg-page);
-  border-bottom: 2px solid var(--color-border-strong);
-  padding-block: var(--space-8) var(--space-12);
+  background-image: none;
+  border-bottom: 1.5px solid var(--color-border);
+  padding-block: var(--space-10) var(--space-12);
 }
 
 .social-section {
   background-color: var(--color-bg-surface);
-  border-bottom: 2px solid var(--color-border-strong);
-  padding-block: var(--space-8) var(--space-12);
-}
-
-.site-footer {
-  border-top: 3px solid var(--color-secondary);
+  background-image: none;
+  border-bottom: 1.5px solid var(--color-border);
+  padding-block: var(--space-10) var(--space-12);
 }
 
 @media (min-width: 960px) {
-  .hero-section,
-  .booking-section,
+  .hero-section {
+    padding-block: var(--space-12) var(--space-16);
+  }
+
   .archive-section,
   .articles-section,
   .social-section {
@@ -119,252 +151,871 @@ section {
   }
 }
 
-/* Disciplined Section Header with Architectural Divider */
+/* Minimal section header with subtle architectural baseline */
 .section-head {
   padding-bottom: var(--space-4);
-  margin-bottom: var(--space-6);
-  border-bottom: 1.5px solid var(--color-border);
+  margin-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
 }
 
+/* Status pills — compact, crisp, zero shadow */
 .pill-badge {
   border-radius: var(--radius-sm);
   border: 1.5px solid currentColor;
-  padding: 0.25rem 0.7rem;
+  padding: 0.22rem 0.65rem;
+  font-weight: 700;
+  box-shadow: none;
 }
 
 .pill-primary {
   background-color: var(--color-primary-soft);
-  color: var(--color-primary-hover);
+  color: var(--color-primary-deep);
   border-color: var(--color-primary);
+}
+
+.pill-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.pill-warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning);
+}
+
+.pill-neutral {
+  background-color: var(--color-bg-surface-alt);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-strong);
 }
 
 /* ==========================================================================
-   3. FLAT GEOMETRIC CARDS, BUTTONS & GRID MODULES (ZERO BLURRY SHADOWS)
+   4. UPCOMING EVENT HERO — BORDERLESS EDITORIAL HIERARCHY
    ========================================================================== */
 
-.poster-frame,
-.countdown-box,
-.speaker-card,
-.event-meta-card,
-.seat-map-card,
-.booking-form-card,
-.archive-card,
-.article-card,
-.social-card,
-.empty-state-card,
-.page-status-card,
-.admin-stat-card,
-.admin-reg-card,
-.cms-panel,
-.cms-item-card,
-.ticket-card,
-.modal-dialog {
-  box-shadow: none !important;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.poster-frame {
-  background-color: var(--color-bg-surface);
-  border: 2px solid var(--color-primary);
-  padding: var(--space-2);
-}
-
-.poster-image {
-  border-radius: var(--radius-md);
-}
-
-.poster-session-badge {
-  box-shadow: none;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-secondary);
-}
-
-.hero-topic-bar {
-  box-shadow: none;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-primary-deep);
-  width: 100%;
-}
-
-@media (min-width: 640px) {
-  .hero-topic-bar {
-    width: auto;
-  }
-}
-
-.countdown-box {
-  border-inline-start: 4px solid var(--color-primary);
-}
-
-.countdown-grid {
+.hero-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 340px);
+    gap: var(--space-12);
+  }
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
-  width: 100%;
+}
+
+/* Film title carries the strongest typographic weight */
+.hero-title {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Topic as a clean plain-text subtitle directly beneath the title */
+.hero-topic-line {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--color-primary-deep);
+  font-weight: 600;
+}
+
+.hero-topic-label {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.hero-description {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.85;
+  color: var(--color-text-secondary);
+  max-width: 62ch;
+}
+
+/* Unified aligned metadata block (Guest, Date/Time, Venue + Map) — NO nested boxes */
+.event-info-block {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
 }
 
 @media (min-width: 640px) {
-  .countdown-grid {
-    width: auto;
-    min-width: 280px;
+  .event-info-block {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
   }
+}
+
+.event-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.event-info-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.event-info-value {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-text-primary);
+}
+
+.event-info-value strong {
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.event-info-sub {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.event-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  margin-top: 0.15rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.event-map-link:hover {
+  color: var(--color-primary-deep);
+}
+
+/* Minimal inline countdown strip — no card frame */
+.countdown-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-1);
+}
+
+.countdown-strip-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.countdown-strip-values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4);
 }
 
 .countdown-unit {
-  min-width: 0;
-  padding: var(--space-2) var(--space-1);
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
 }
 
-/* Flat Cinema Screen Bar */
-.cinema-screen-arc {
-  height: 10px;
-  background: var(--color-primary);
-  border-top: none;
-  border-radius: var(--radius-sm);
-  box-shadow: none;
+.countdown-unit strong {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--color-primary-deep);
 }
 
-/* Flat Buttons & Interactive Hover States */
-.btn {
+.countdown-unit span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Frameless poster — zero shadow, zero decorative border */
+.hero-poster-wrap {
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+@media (min-width: 960px) {
+  .hero-poster-wrap {
+    margin-inline: 0;
+  }
+}
+
+.poster-figure {
+  margin: 0;
+  position: relative;
   border-radius: var(--radius-md);
-  box-shadow: none !important;
-}
-
-.btn-primary {
-  border: 1.5px solid var(--color-primary-hover);
-}
-
-.btn-secondary {
-  border: 1.5px solid var(--color-secondary-strong);
-}
-
-.archive-card,
-.article-card,
-.social-card {
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.archive-card:hover,
-.article-card:hover,
-.social-card:hover {
-  transform: none;
+  overflow: hidden;
+  background-color: var(--color-bg-surface-alt);
   box-shadow: none;
+  border: none;
+}
+
+.poster-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* Uniform neutral placeholder when a film poster is not yet uploaded */
+.poster-neutral-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  text-align: center;
+  background-color: var(--color-bg-surface-alt);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+}
+
+.poster-neutral-placeholder--card {
+  aspect-ratio: 16 / 10;
+  padding: var(--space-4);
+  gap: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.poster-placeholder-title {
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.poster-placeholder-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   5. INTEGRATED BOOKING SUBSECTION & UNIFIED SINGLE <FORM>
+   ========================================================================== */
+
+.booking-subsection {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1.5px solid var(--color-border-strong);
+}
+
+.booking-subsection-head {
+  margin-bottom: var(--space-6);
+}
+
+.booking-subsection-title {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 900;
+  color: var(--color-text-primary);
+}
+
+.booking-subsection-lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* One single unified <form>: 2 columns on desktop, 1 column (linear order) on mobile */
+.booking-unified-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .booking-unified-form {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    gap: var(--space-10);
+  }
+}
+
+/* Borderless fieldsets — structural separation via spacing and thin baseline */
+.booking-field-group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.booking-step-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0 0 var(--space-3);
+  margin: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.booking-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.booking-seat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.booking-seat-limit-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Clean functional viewport for the seat map */
+.seat-map-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-3);
+}
+
+/* Dual-cue Legend & Seats (color + shape/symbol) */
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding: 0 0 var(--space-3);
+  margin: 0 0 var(--space-4);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.legend-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.legend-swatch.available {
+  background-color: var(--color-bg-surface);
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.legend-swatch.selected {
+  background-color: var(--color-primary);
+  border: 1.5px solid var(--color-primary-deep);
+  color: var(--color-text-on-dark);
+}
+
+.legend-swatch.occupied {
+  background-color: var(--color-bg-surface-alt);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(90, 99, 98, 0.14) 3px,
+    rgba(90, 99, 98, 0.14) 6px
+  );
+  border: 1.5px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.legend-swatch.vip {
+  background-color: var(--color-primary-soft);
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary-deep);
+}
+
+.legend-swatch.aisle {
+  background: transparent;
+  border: 1.5px dashed var(--color-border-strong);
+}
+
+.cinema-screen-bar {
+  background: var(--color-primary-deep);
+  color: var(--color-text-on-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Seat buttons: comfortable touch target (>= 40px on mobile), clear dual-cue */
+.seat-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-primary);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.seat-btn:hover:not(:disabled) {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary-deep);
+}
+
+.seat-btn.is-vip {
+  background-color: var(--color-primary-soft);
   border-color: var(--color-primary);
+  color: var(--color-primary-deep);
 }
 
-.archive-card:hover .archive-poster-img {
-  transform: none;
+.seat-btn.is-selected {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-deep);
+  color: var(--color-text-on-dark);
 }
 
-.archive-poster-wrap {
-  border-bottom: 1.5px solid var(--color-border);
+.seat-btn.is-occupied,
+.seat-btn.is-disabled {
+  background-color: var(--color-bg-surface-alt);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(90, 99, 98, 0.14) 4px,
+    rgba(90, 99, 98, 0.14) 8px
+  );
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
 }
 
-.article-cover-wrap {
-  border-bottom: 1.5px solid var(--color-border);
+.seat-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
-.form-input,
-select.form-input,
-textarea.form-input {
+.seat-cue {
+  font-size: 0.65rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.seat-btn.is-selected .seat-cue {
+  color: var(--color-secondary);
+}
+
+.seat-btn.is-vip:not(.is-selected) .seat-cue {
+  color: var(--color-primary);
+}
+
+.seat-btn.is-occupied .seat-cue {
+  color: var(--color-text-muted);
+}
+
+.seat-selected-summary {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.seat-selected-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.seat-selected-label {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.seat-selected-count {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary-deep);
+}
+
+.selected-seats-empty {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.selected-seat-chip {
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-deep);
+  font-weight: 700;
+}
+
+.booking-fields-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-input {
+  background-color: var(--color-bg-surface);
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  box-shadow: none;
+  min-height: 46px;
 }
 
 .form-input:focus {
   border-color: var(--color-primary);
   box-shadow: none;
-  outline: 2px solid rgba(2, 99, 109, 0.22);
-  outline-offset: 0;
+}
+
+.booking-submit-area {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.booking-submit-btn {
+  width: 100%;
+  min-height: 48px;
+}
+
+.booking-closed-notice {
+  padding: var(--space-5);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
 }
 
 /* ==========================================================================
-   4. RESPONSIVE GRID REFINEMENTS FOR MOBILE (320px – 640px)
+   6. ADAPTIVE ARCHIVE & ARTICLES (1 ITEM = ROW LAYOUT, 2+ ITEMS = GRID)
    ========================================================================== */
 
-.archive-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: var(--space-5);
+.archive-card,
+.article-card {
+  background-color: var(--color-bg-surface);
+  border: none;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none !important;
+  padding: var(--space-5) 0 0;
+  transform: none !important;
 }
 
-.articles-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: var(--space-5);
+.archive-card:hover,
+.article-card:hover {
+  transform: none !important;
+  border-color: var(--color-primary);
 }
 
-.cms-items-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+.archive-card-media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: none;
+  background-color: var(--color-bg-surface-alt);
+}
+
+.archive-card-body,
+.article-card {
+  padding-inline: 0;
+}
+
+/* Adaptive single-item horizontal row on tablet/desktop (eliminates dead grid columns) */
+.archive-grid.is-single-item,
+.articles-grid.is-single-item {
+  grid-template-columns: 1fr !important;
+}
+
+@media (min-width: 768px) {
+  .archive-grid.is-single-item .archive-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .archive-grid.is-single-item .archive-card-body {
+    padding: 0;
+  }
+
+  .articles-grid.is-single-item .article-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    gap: var(--space-3) var(--space-6);
+    align-items: start;
+  }
+
+  .articles-grid.is-single-item .article-card-meta {
+    grid-column: 1 / -1;
+  }
+
+  .articles-grid.is-single-item .article-card-title,
+  .articles-grid.is-single-item .article-card-excerpt {
+    grid-column: 1;
+  }
+
+  .articles-grid.is-single-item .article-card-footer {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+    margin-top: var(--space-2);
+  }
+}
+
+/* ==========================================================================
+   7. HIGH-CONTRAST MINIMAL SOCIAL LINKS
+   ========================================================================== */
+
+.social-minimal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .social-minimal-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+}
+
+.social-minimal-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.social-minimal-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-2);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.social-minimal-link:hover,
+.social-minimal-link:focus-visible {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-deep);
+}
+
+.social-minimal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-surface-alt);
+  color: var(--color-primary-deep);
+  flex-shrink: 0;
+}
+
+.social-minimal-link:hover .social-minimal-icon,
+.social-minimal-link:focus-visible .social-minimal-icon {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-dark);
+}
+
+.social-minimal-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.social-minimal-name {
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.social-minimal-link:hover .social-minimal-name,
+.social-minimal-link:focus-visible .social-minimal-name {
+  color: var(--color-primary-deep);
+}
+
+.social-minimal-handle {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.social-minimal-arrow {
+  color: var(--color-primary);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   8. FLAT BUTTONS, MODALS, TICKETS & MOBILE POLISH
+   ========================================================================== */
+
+.btn {
+  border-radius: var(--radius-md);
+  box-shadow: none !important;
+  transform: none !important;
+  border: 1.5px solid transparent;
+  min-height: 44px;
+}
+
+.btn-sm {
+  min-height: 38px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-deep);
+  color: var(--color-text-on-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary-strong);
+  color: var(--color-text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-secondary-strong);
+}
+
+.btn-outline-teal {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary-deep);
+}
+
+.btn-outline-teal:hover:not(:disabled) {
+  background-color: var(--color-primary-soft);
+}
+
+.ticket-card,
+.modal-dialog,
+.empty-state-card,
+.page-status-card,
+.admin-stat-card,
+.admin-reg-card,
+.cms-panel,
+.cms-item-card {
+  box-shadow: none !important;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 @media (max-width: 639px) {
   .container {
-    padding-inline: var(--space-3);
+    padding-inline: var(--space-4);
   }
 
-  .header-inner {
-    min-height: 64px;
-    gap: var(--space-2);
+  .hero-actions {
+    flex-direction: column;
   }
 
-  .brand-logo-wrap {
-    width: 40px;
-    height: 40px;
-  }
-
-  .brand-title {
-    font-size: 1.05rem;
-  }
-
-  .brand-subtitle {
-    font-size: 0.7rem;
-  }
-
-  .hero-grid {
-    gap: var(--space-5);
-  }
-
-  .speaker-card,
-  .event-meta-card,
-  .countdown-box,
-  .seat-map-card,
-  .booking-form-card,
-  .cms-panel {
-    padding: var(--space-4);
-  }
-
-  .hero-cta-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+  .hero-actions .btn {
     width: 100%;
   }
 
-  .hero-cta-row .btn {
+  .booking-seat-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-seat-toolbar .btn {
     width: 100%;
-  }
-
-  .section-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
-  }
-
-  .seat-map-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .seat-legend {
-    gap: var(--space-2) var(--space-3);
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--color-border);
-  }
-
-  .seat-map-stage {
-    min-width: 420px;
   }
 }

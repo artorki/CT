@@ -100,7 +100,7 @@ export function renderArticlesSection(articles = [], { activeCategory = 'همه'
           </div>
         </div>
 
-        <div class="articles-grid" id="articles-grid">
+        <div class="articles-grid${filtered.length === 1 ? ' is-single-item' : ''}" id="articles-grid">
           ${cardsHtml}
         </div>
       </div>
@@ -169,6 +169,7 @@ export function initArticlesInteractions(root, articles = []) {
 
   const renderCards = (category) => {
     const filtered = category === 'همه' ? articles : articles.filter((a) => a.category === category);
+    gridEl.classList.toggle('is-single-item', filtered.length === 1);
     gridEl.innerHTML = filtered
       .map((art) => {
         const readMins = art.readingTimeMinutes || estimateReadingTimeMinutes(art.contentMarkdown);

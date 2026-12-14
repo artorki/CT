@@ -7,9 +7,9 @@ import './styles/content.css';
 import './styles/admin.css';
 import './styles/flat-grid.css';
 
-import { CONFIG, validateConfig } from './config.js';
+import { CONFIG, validateConfig, getEffectiveMaxSeats } from './config.js';
 import { getAllData, getCachedSiteData, getSeatsStatus, reserveSeat } from './services/api.js';
-import { renderHeader, initHeaderInteractions } from './components/Header.js';
+import { renderHeader, initHeaderInteractions, initScrollSpy } from './components/Header.js';
 import { renderFooter } from './components/Footer.js';
 import { renderUpcomingHero, startCountdownTimer } from './components/UpcomingHero.js';
 import { renderBookingSection } from './components/BookingSection.js';
@@ -44,6 +44,7 @@ const state = {
 
 let stopCountdown = () => {};
 let stopSeatObserver = () => {};
+let stopScrollSpy = () => {};
 let seatRefreshPromise = null;
 
 function isAdminHash() {
@@ -137,24 +138,21 @@ function renderMainContent() {
           remainingSeats,
           totalSeats,
           registrationOpen: config?.registrationOpen !== false,
-        })}
-      </div>
-
-      <div id="booking-root">
-        ${renderBookingSection({
-          event: upcomingEvent,
-          config,
-          seatLayout,
-          occupiedSeatIds,
-          selectedSeats: state.selectedSeats,
-          formValues: state.formValues,
-          formError: state.formError,
-          seatNotice: state.seatNotice,
-          isSubmitting: state.isSubmitting,
-          isRefreshing: state.isRefreshing,
-          seatStatus: state.seatStatus,
-          seatError: state.seatError,
-          confirmedTicket: state.confirmedTicket,
+          bookingSlotHtml: `<div id="booking-root">${renderBookingSection({
+            event: upcomingEvent,
+            config,
+            seatLayout,
+            occupiedSeatIds,
+            selectedSeats: state.selectedSeats,
+            formValues: state.formValues,
+            formError: state.formError,
+            seatNotice: state.seatNotice,
+            isSubmitting: state.isSubmitting,
+            isRefreshing: state.isRefreshing,
+            seatStatus: state.seatStatus,
+            seatError: state.seatError,
+            confirmedTicket: state.confirmedTicket,
+          })}</div>`,
         })}
       </div>
 
@@ -296,7 +294,7 @@ function bindBookingEvents(appRoot) {
       if (state.seatStatus !== 'ready') return;
       const seatId = btn.getAttribute('data-seat-id');
       if (!seatId) return;
-      const maxSeats = state.siteData?.config?.maxSeatsPerBooking || CONFIG.MAX_SEATS_PER_BOOKING;
+      const maxSeats = getEffectiveMaxSeats(state.siteData?.upcomingEvent, state.siteData?.config);
       state.seatNotice = '';
       state.formError = '';
 
@@ -351,6 +349,14 @@ function bindBookingEvents(appRoot) {
     const rawPhone = String(state.formValues.phone || '').trim();
     const normalizedPhone = normalizeIranPhone(rawPhone);
 
+    if (state.selectedSeats.length === 0) {
+      state.seatNotice = 'لطفاً حداقل یک صندلی از نقشه سالن انتخاب کنید.';
+      state.formError = 'لطفاً ابتدا حداقل یک صندلی از نقشه سالن انتخاب کنید.';
+      updateBookingRegion(appRoot);
+      appRoot.querySelector('#booking [data-seat-id]')?.focus();
+      return;
+    }
+
     if (fullName.length < 2) {
       state.formError = 'لطفاً نام و نام خانوادگی خود را به‌صورت کامل وارد کنید.';
       updateBookingRegion(appRoot);
@@ -362,12 +368,6 @@ function bindBookingEvents(appRoot) {
       state.formError = 'شماره موبایل معتبر نیست؛ لطفاً شماره ۱۱ رقمی با شروع ۰۹ وارد کنید.';
       updateBookingRegion(appRoot);
       appRoot.querySelector('#booking-phone')?.focus();
-      return;
-    }
-
-    if (state.selectedSeats.length === 0) {
-      state.formError = 'لطفاً حداقل یک صندلی از نقشه سالن انتخاب کنید.';
-      updateBookingRegion(appRoot);
       return;
     }
 
@@ -473,6 +473,7 @@ function bindBookingEvents(appRoot) {
 function renderFullApp(appRoot) {
   stopCountdown();
   stopSeatObserver();
+  stopScrollSpy();
 
   const socials = (state.siteData?.socials || []).map((s) => ({
     id: s.iconKey || s.id,
@@ -527,6 +528,7 @@ function renderFullApp(appRoot) {
     updateHeroCapacityBadge(appRoot);
     initPastEventsInteractions(appRoot, state.siteData.pastEvents || []);
     initArticlesInteractions(appRoot, state.siteData.articles || []);
+    stopScrollSpy = initScrollSpy(appRoot);
   }
 }
 
@@ -626,6 +628,7 @@ function renderCurrentRoute(appRoot) {
   if (isAdminHash()) {
     stopCountdown();
     stopSeatObserver();
+    stopScrollSpy();
     mountAdminPanel(appRoot, { backHref: '#home' });
     return;
   }

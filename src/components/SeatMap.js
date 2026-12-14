@@ -25,13 +25,14 @@ export function groupSeatsByRow(seatLayout = []) {
 }
 
 /**
- * Renders the interactive cinema hall Seat Map with visual screen, legend, and mobile scroll container.
+ * Renders the interactive cinema hall Seat Map as an accessible form field
+ * with visual screen, dual-cue legend (color + symbol), and mobile horizontal scroll.
  */
 export function renderSeatMap({
   seatLayout = [],
   occupiedSeatIds = [],
   selectedSeats = [],
-  maxSeats = 3,
+  maxSeats = 4,
   registrationOpen = true,
   isRefreshing = false,
   seatStatus = 'ready',
@@ -85,18 +86,24 @@ export function renderSeatMap({
 
           let stateClass = 'seat-available';
           let stateLabel = 'آزاد';
+          let secondaryCue = '';
+
           if (isDisabledType) {
             stateClass = 'seat-disabled';
             stateLabel = 'غیرفعال';
+            secondaryCue = '–';
           } else if (isReserved) {
             stateClass = 'seat-reserved';
             stateLabel = 'رزروشده';
+            secondaryCue = '×';
           } else if (isSelected) {
-            stateClass = 'seat-selected';
-            stateLabel = 'انتخاب شما';
+            stateClass = isVip ? 'seat-selected seat-vip-selected' : 'seat-selected';
+            stateLabel = isVip ? 'ردیف ویژه — انتخاب شما' : 'انتخاب شما';
+            secondaryCue = '✓';
           } else if (isVip) {
             stateClass = 'seat-vip';
-            stateLabel = 'ردیف ویژه (آزاد)';
+            stateLabel = 'ردیف ویژه — آزاد';
+            secondaryCue = '★';
           }
 
           return `
@@ -106,12 +113,17 @@ export function renderSeatMap({
               data-seat-id="${escapeHtml(seatId)}"
               data-seat-row="${escapeHtml(group.rowLabel)}"
               data-seat-num="${escapeHtml(seat.seatNumber)}"
-              aria-label="ردیف ${escapeHtml(group.rowLabel)} صندلی ${toPersianDigits(seat.seatNumber)} — ${stateLabel}"
+              aria-label="ردیف ${escapeHtml(group.rowLabel)}، صندلی ${toPersianDigits(seat.seatNumber)} — ${stateLabel}"
               aria-pressed="${isSelected ? 'true' : 'false'}"
-              ${isClickable ? '' : 'disabled'}
+              ${isClickable ? '' : 'disabled aria-disabled="true"'}
               title="ردیف ${escapeHtml(group.rowLabel)}، صندلی ${toPersianDigits(seat.seatNumber)} (${stateLabel})"
             >
               <span class="seat-num">${toPersianDigits(seat.seatNumber)}</span>
+              ${
+                secondaryCue
+                  ? `<span class="seat-cue" aria-hidden="true">${secondaryCue}</span>`
+                  : ''
+              }
             </button>
           `;
         })
@@ -128,10 +140,9 @@ export function renderSeatMap({
     .join('');
 
   return `
-    <div class="seat-map-card">
+    <div class="seat-map-card seat-map-minimal">
       <div class="seat-map-header">
         <div>
-          <h2 class="section-subtitle">انتخاب صندلی در سالن</h2>
           <p class="seat-map-hint">
             حداکثر <strong>${toPersianDigits(maxSeats)} صندلی</strong> در هر سفارش می‌توانید انتخاب کنید.
           </p>
@@ -150,13 +161,28 @@ export function renderSeatMap({
         </button>
       </div>
 
-      <!-- Legend -->
-      <div class="seat-legend" aria-label="راهنمای رنگ صندلی‌ها">
-        <span class="legend-item"><i class="legend-swatch seat-available"></i> آزاد</span>
-        <span class="legend-item"><i class="legend-swatch seat-selected"></i> انتخاب شما</span>
-        <span class="legend-item"><i class="legend-swatch seat-reserved"></i> رزروشده</span>
-        <span class="legend-item"><i class="legend-swatch seat-vip"></i> ردیف ویژه</span>
-        <span class="legend-item"><i class="legend-swatch legend-aisle"></i> راهرو</span>
+      <!-- Dual-cue Legend (Color + Symbol for accessibility) -->
+      <div class="seat-legend" aria-label="راهنمای وضعیت صندلی‌ها">
+        <span class="legend-item">
+          <i class="legend-swatch seat-available" aria-hidden="true"></i>
+          <span>آزاد</span>
+        </span>
+        <span class="legend-item">
+          <i class="legend-swatch seat-selected" aria-hidden="true">✓</i>
+          <span>انتخاب شما</span>
+        </span>
+        <span class="legend-item">
+          <i class="legend-swatch seat-reserved" aria-hidden="true">×</i>
+          <span>رزروشده</span>
+        </span>
+        <span class="legend-item">
+          <i class="legend-swatch seat-vip" aria-hidden="true">★</i>
+          <span>ردیف ویژه</span>
+        </span>
+        <span class="legend-item">
+          <i class="legend-swatch legend-aisle" aria-hidden="true"></i>
+          <span>راهرو</span>
+        </span>
       </div>
 
       <!-- Mobile horizontal pan/scroll viewport -->
@@ -176,7 +202,7 @@ export function renderSeatMap({
                 تلاش مجدد برای دریافت نقشه صندلی
               </button>
             </div>`
-          : `<div class="seat-map-viewport" tabindex="0" aria-label="نقشه صندلی‌های سالن">
+          : `<div class="seat-map-viewport" tabindex="0" role="region" aria-label="نقشه صندلی‌های سالن">
               <div class="seat-map-stage">
                 <div class="cinema-screen" aria-hidden="true">
                   <div class="cinema-screen-arc"></div>
