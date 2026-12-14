@@ -13,7 +13,7 @@ export const CONFIG = Object.freeze({
    * Google Apps Script Web App URL (Deploy > Web App > Anyone).
    * Replace this placeholder with your real deployed Apps Script endpoint.
    */
-  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyD2c6uqjmoSoSDp4jL6S6mjWCpwAegfgYG-UfKENYjXjwBFkjXWc4c2Lt_cjQfeJ2w/exec',
 
   /**
    * Always false in browser & production builds (uses live Google Apps Script).
