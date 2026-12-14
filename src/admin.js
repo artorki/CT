@@ -4,6 +4,7 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/home.css';
 import './styles/admin.css';
+import './styles/flat-grid.css';
 
 import { validateConfig } from './config.js';
 import { mountAdminPanel } from './components/AdminPanel.js';

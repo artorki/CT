@@ -5,6 +5,7 @@ import './styles/layout.css';
 import './styles/home.css';
 import './styles/content.css';
 import './styles/admin.css';
+import './styles/flat-grid.css';
 
 import { CONFIG, validateConfig } from './config.js';
 import { getAllData, getCachedSiteData, getSeatsStatus, reserveSeat } from './services/api.js';

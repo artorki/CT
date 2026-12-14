@@ -1,0 +1,370 @@
+/**
+ * Cinema Tarbiat — Flat Editorial Grid System & Mobile RTL Stability Layer
+ *
+ * 1. Eliminates mobile RTL horizontal overflow (root cause: CSS Grid items
+ *    defaulting to `min-width: auto` around wide children like `.seat-map-stage`).
+ * 2. Enforces a disciplined flat visual language inspired by Cinema Tarbiat's
+ *    print posters: crisp 1.5px–2px borders, zero drop shadows, alternating
+ *    solid section bands, and clear structural grid modules.
+ */
+
+/* ==========================================================================
+   1. ROCK-SOLID MOBILE VIEWPORT & RTL OVERFLOW GUARD
+   ========================================================================== */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#app,
+#admin-app,
+main,
+header,
+footer,
+section {
+  max-width: 100%;
+}
+
+/* Prevent any CSS Grid or Flex child from blowing past viewport width on mobile */
+.hero-grid > *,
+.booking-grid > *,
+.event-meta-cards > *,
+.archive-grid > *,
+.articles-grid > *,
+.social-cards-grid > *,
+.footer-grid > *,
+.past-detail-grid > *,
+.cms-form-grid > *,
+.cms-items-grid > *,
+.admin-stats-grid > *,
+.admin-list > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.seat-map-card,
+.booking-form-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.seat-map-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-bg-page);
+  padding: var(--space-4) var(--space-3);
+}
+
+/* ==========================================================================
+   2. FLAT EDITORIAL SECTION BANDS & CLEAR VISUAL BOUNDARIES
+   ========================================================================== */
+
+.site-header {
+  box-shadow: none;
+  border-bottom: 3px solid var(--color-secondary);
+}
+
+.hero-section {
+  background-color: var(--color-bg-page);
+  background-image: var(--pattern-chevron-light);
+  border-bottom: 2px solid var(--color-border-strong);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.booking-section {
+  background-color: var(--color-bg-surface);
+  border-bottom: 2px solid var(--color-border-strong);
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.archive-section {
+  background-color: var(--color-bg-surface-alt);
+  border-top: none;
+  border-bottom: 2px solid var(--color-border-strong);
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.articles-section {
+  background-color: var(--color-bg-page);
+  border-bottom: 2px solid var(--color-border-strong);
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.social-section {
+  background-color: var(--color-bg-surface);
+  border-bottom: 2px solid var(--color-border-strong);
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.site-footer {
+  border-top: 3px solid var(--color-secondary);
+}
+
+@media (min-width: 960px) {
+  .hero-section,
+  .booking-section,
+  .archive-section,
+  .articles-section,
+  .social-section {
+    padding-block: var(--space-12) var(--space-16);
+  }
+}
+
+/* Disciplined Section Header with Architectural Divider */
+.section-head {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.pill-badge {
+  border-radius: var(--radius-sm);
+  border: 1.5px solid currentColor;
+  padding: 0.25rem 0.7rem;
+}
+
+.pill-primary {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   3. FLAT GEOMETRIC CARDS, BUTTONS & GRID MODULES (ZERO BLURRY SHADOWS)
+   ========================================================================== */
+
+.poster-frame,
+.countdown-box,
+.speaker-card,
+.event-meta-card,
+.seat-map-card,
+.booking-form-card,
+.archive-card,
+.article-card,
+.social-card,
+.empty-state-card,
+.page-status-card,
+.admin-stat-card,
+.admin-reg-card,
+.cms-panel,
+.cms-item-card,
+.ticket-card,
+.modal-dialog {
+  box-shadow: none !important;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.poster-frame {
+  background-color: var(--color-bg-surface);
+  border: 2px solid var(--color-primary);
+  padding: var(--space-2);
+}
+
+.poster-image {
+  border-radius: var(--radius-md);
+}
+
+.poster-session-badge {
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-secondary);
+}
+
+.hero-topic-bar {
+  box-shadow: none;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-primary-deep);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero-topic-bar {
+    width: auto;
+  }
+}
+
+.countdown-box {
+  border-inline-start: 4px solid var(--color-primary);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .countdown-grid {
+    width: auto;
+    min-width: 280px;
+  }
+}
+
+.countdown-unit {
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+}
+
+/* Flat Cinema Screen Bar */
+.cinema-screen-arc {
+  height: 10px;
+  background: var(--color-primary);
+  border-top: none;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+/* Flat Buttons & Interactive Hover States */
+.btn {
+  border-radius: var(--radius-md);
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  border: 1.5px solid var(--color-primary-hover);
+}
+
+.btn-secondary {
+  border: 1.5px solid var(--color-secondary-strong);
+}
+
+.archive-card,
+.article-card,
+.social-card {
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.archive-card:hover,
+.article-card:hover,
+.social-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--color-primary);
+}
+
+.archive-card:hover .archive-poster-img {
+  transform: none;
+}
+
+.archive-poster-wrap {
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.article-cover-wrap {
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.form-input,
+select.form-input,
+textarea.form-input {
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: none;
+  outline: 2px solid rgba(2, 99, 109, 0.22);
+  outline-offset: 0;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE GRID REFINEMENTS FOR MOBILE (320px – 640px)
+   ========================================================================== */
+
+.archive-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.articles-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.cms-items-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding-inline: var(--space-3);
+  }
+
+  .header-inner {
+    min-height: 64px;
+    gap: var(--space-2);
+  }
+
+  .brand-logo-wrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.7rem;
+  }
+
+  .hero-grid {
+    gap: var(--space-5);
+  }
+
+  .speaker-card,
+  .event-meta-card,
+  .countdown-box,
+  .seat-map-card,
+  .booking-form-card,
+  .cms-panel {
+    padding: var(--space-4);
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .seat-map-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .seat-legend {
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+  }
+
+  .seat-map-stage {
+    min-width: 420px;
+  }
+}
